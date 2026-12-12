@@ -3,7 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none';" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Тест: Понимание деменции</title>
+
+<script>
+  // Anti-clickjacking: защита от встраивания сайта в чужие iframe
+  (function () {
+    try {
+      if (window.top !== window.self) {
+        window.top.location = window.self.location;
+      }
+    } catch (e) {
+      document.documentElement.style.display = 'none';
+    }
+  })();
+</script>
+
 <style>
   :root { --bg: #FBF8F3; --surface: #FFFFFF; --primary: #4A7C59; --primary-dark: #3A6147; --primary-light: #E3EDE5; --text: #2B3A32; --text-muted: #5C6B62; --border: #E5E0D8; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
