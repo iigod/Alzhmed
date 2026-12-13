@@ -5,14 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none';" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<title>Деменция: понимание и забота</title>
-<meta name="description" content="Информация и поддержка для тех, кто заботится о близком с деменцией. Простые правила общения, организация ухода, профилактика.">
+<title>Деменция: понимание и забота | Память рядом</title>
+<meta name="description" content="Информационный проект «Память рядом». Поддержка для тех, кто заботится о близком с деменцией. Правила общения, организация ухода, профилактика.">
 
-<!-- Подключаем иконки Bootstrap (как на старом сайте) -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
 
 <script>
-  // Anti-clickjacking: защита от встраивания сайта в чужие iframe
   (function () {
     try {
       if (window.top !== window.self) {
@@ -170,10 +168,10 @@
   footer p + p { margin-top: 10px; }
   footer .footer-links { margin-top: 15px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
 
-  /* ============ ЛИНИЯ ДОВЕРИЯ (ЧАТ КАК НА САЙТЕ С ЛИХОРАДКОЙ) ============ */
+  /* ============ ЛИНИЯ ДОВЕРИЯ ============ */
   .chat-fab {
     position: fixed;
-    left: 22px; /* В левом углу */
+    left: 22px;
     bottom: 22px;
     z-index: 60;
     display: inline-flex;
@@ -214,7 +212,7 @@
 
   .chat-panel {
     position: fixed;
-    left: 22px; /* В левом углу */
+    left: 22px;
     bottom: 90px;
     z-index: 59;
     width: 360px;
@@ -227,7 +225,7 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transform-origin: bottom left; /* Анимация из левого угла */
+    transform-origin: bottom left;
     opacity: 0;
     transform: scale(.94) translateY(10px);
     visibility: hidden;
@@ -364,7 +362,7 @@
   <nav class="nav">
     <div class="logo">
       <span class="logo-mark">♡</span>
-      Забота рядом
+      Память рядом
     </div>
     <div class="nav-links">
       <a href="#about">О деменции</a>
@@ -587,7 +585,7 @@
 
 <footer>
   <div class="container">
-    <p>Информационный проект «Забота рядом»</p>
+    <p>Информационный проект «Память рядом»</p>
     <p>Разработано при поддержке <a href="https://slonimsmc.by/" target="_blank" rel="noopener noreferrer">УО «Слонимский государственный медицинский колледж»</a></p>
     
     <div class="footer-links">
@@ -599,7 +597,6 @@
   </div>
 </footer>
 
-<!-- ============ ЛИНИЯ ДОВЕРИЯ ============ -->
 <button class="chat-fab" id="chatToggle" aria-label="Открыть линию доверия" aria-expanded="false" aria-controls="chatPanel">
   <i class="bi bi-chat-dots"></i>
   <span>Линия доверия</span>
@@ -611,7 +608,7 @@
       <div class="chat-avatar"><i class="bi bi-heart-pulse"></i></div>
       <div>
         <strong id="chatTitle">Линия доверия</strong>
-        <small>Проект «Забота рядом»</small>
+        <small>Проект «Память рядом»</small>
       </div>
     </div>
     <button class="chat-close" id="chatClose" aria-label="Закрыть чат">
@@ -621,12 +618,11 @@
   <div class="chat-body">
     <div class="chat-msg">
       <p>
-        Здравствуйте! Мы — авторы проекта <strong>«Забота рядом»</strong>.
+        Здравствуйте! Мы — авторы проекта <strong>«Память рядом»</strong>.
         Если остались вопросы о деменции или о нашем исследовании — напишите нам на почту.
       </p>
     </div>
     <div class="chat-actions">
-      <!-- Твоя почта -->
       <a class="chat-action" href="mailto:pamiatradom@gmail.com">
         <i class="bi bi-envelope"></i>
         <span>Написать на почту</span>
@@ -648,7 +644,6 @@
 </div>
 
 <script>
-  // Плавный скролл
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener('click', e => {
       const id = link.getAttribute('href');
@@ -661,7 +656,6 @@
     });
   });
 
-  // Чат
   const chatBtn = document.getElementById('chatToggle');
   const chatPanel = document.getElementById('chatPanel');
   const chatClose = document.getElementById('chatClose');
