@@ -3,10 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none';" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none';" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Деменция: понимание и забота</title>
 <meta name="description" content="Информация и поддержка для тех, кто заботится о близком с деменцией. Простые правила общения, организация ухода, профилактика.">
+
+<!-- Подключаем иконки Bootstrap (как на старом сайте) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
 
 <script>
   // Anti-clickjacking: защита от встраивания сайта в чужие iframe
@@ -167,52 +170,177 @@
   footer p + p { margin-top: 10px; }
   footer .footer-links { margin-top: 15px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
 
-  /* ============ ЛИНИЯ ДОВЕРИЯ (ЧАТ) ============ */
+  /* ============ ЛИНИЯ ДОВЕРИЯ (ЧАТ КАК НА САЙТЕ С ЛИХОРАДКОЙ) ============ */
   .chat-fab {
-    position: fixed; right: 22px; bottom: 22px; z-index: 60;
-    display: inline-flex; align-items: center; gap: .55rem;
-    padding: .55rem 1.1rem .55rem .55rem; border-radius: 999px;
-    background: var(--surface); border: 1.5px solid var(--primary);
-    color: var(--primary); font-weight: 700; font-size: .88rem; cursor: pointer;
+    position: fixed;
+    left: 22px; /* В левом углу */
+    bottom: 22px;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .55rem 1.1rem .55rem .55rem;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: .88rem;
+    cursor: pointer;
     box-shadow: 0 8px 24px rgba(74, 124, 89, .16);
     transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
   }
-  .chat-fab i { font-size: 1.05rem; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; background: var(--primary); color: #fff; border-radius: 50%; transition: background .18s ease, color .18s ease; }
-  .chat-fab:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(74, 124, 89, .26); }
-  .chat-fab[aria-expanded="true"] { background: var(--primary); color: #fff; }
-  .chat-fab[aria-expanded="true"] i { background: #fff; color: var(--primary); }
+  .chat-fab i {
+    font-size: 1.05rem;
+    width: 32px; height: 32px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    transition: background .18s ease, color .18s ease;
+  }
+  .chat-fab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(74, 124, 89, .26);
+  }
+  .chat-fab[aria-expanded="true"] {
+    background: var(--primary);
+    color: #fff;
+  }
+  .chat-fab[aria-expanded="true"] i {
+    background: #fff;
+    color: var(--primary);
+  }
 
   .chat-panel {
-    position: fixed; right: 22px; bottom: 90px; z-index: 59; width: 360px;
-    max-width: calc(100vw - 44px); max-height: calc(100vh - 120px);
-    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, .18); overflow: hidden; display: flex; flex-direction: column;
-    transform-origin: bottom right; opacity: 0; transform: scale(.94) translateY(10px); visibility: hidden;
+    position: fixed;
+    left: 22px; /* В левом углу */
+    bottom: 90px;
+    z-index: 59;
+    width: 360px;
+    max-width: calc(100vw - 44px);
+    max-height: calc(100vh - 120px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .18);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transform-origin: bottom left; /* Анимация из левого угла */
+    opacity: 0;
+    transform: scale(.94) translateY(10px);
+    visibility: hidden;
     transition: opacity .18s ease, transform .18s ease, visibility .18s;
   }
-  .chat-panel.open { opacity: 1; transform: scale(1) translateY(0); visibility: visible; }
-  .chat-head { padding: 1rem 1.1rem; background: linear-gradient(135deg, var(--primary), #6A9E7B); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-  .chat-head-info { display: flex; align-items: center; gap: .75rem; min-width: 0; }
-  .chat-avatar { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.2); display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
-  .chat-head-info strong { display: block; color: #fff; font-weight: 700; font-size: .98rem; line-height: 1.2; }
-  .chat-head-info small { display: block; color: rgba(255,255,255,.85); font-size: .78rem; line-height: 1.2; margin-top: .15rem; }
-  .chat-close { background: transparent; border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; flex-shrink: 0; transition: background .15s; }
+  .chat-panel.open {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    visibility: visible;
+  }
+  .chat-head {
+    padding: 1rem 1.1rem;
+    background: linear-gradient(135deg, var(--primary), #6A9E7B);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+  .chat-head-info {
+    display: flex; align-items: center; gap: .75rem;
+    min-width: 0;
+  }
+  .chat-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+  }
+  .chat-head-info strong {
+    display: block; color: #fff; font-weight: 700;
+    font-size: .98rem; line-height: 1.2;
+  }
+  .chat-head-info small {
+    display: block; color: rgba(255,255,255,.85);
+    font-size: .78rem; line-height: 1.2; margin-top: .15rem;
+  }
+  .chat-close {
+    background: transparent; border: none; color: #fff;
+    width: 30px; height: 30px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0; flex-shrink: 0;
+    transition: background .15s;
+  }
   .chat-close:hover { background: rgba(255,255,255,.2); }
   .chat-close i { color: #fff; font-size: .9rem; }
 
-  .chat-body { padding: 1rem 1.1rem 1.1rem; overflow-y: auto; display: flex; flex-direction: column; gap: .85rem; }
-  .chat-msg p { margin: 0; font-size: .92rem; line-height: 1.5; color: var(--text); background: var(--primary-light); padding: .8rem .95rem; border-radius: 12px; border-top-left-radius: 4px; }
-  .chat-actions { display: flex; flex-direction: column; gap: .45rem; }
-  .chat-action { display: flex; align-items: center; gap: .7rem; padding: .6rem .8rem; border-radius: 10px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: .9rem; font-weight: 500; text-decoration: none; transition: background .15s, border-color .15s, color .15s; }
-  .chat-action:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
-  .chat-action i { color: var(--primary); font-size: 1rem; width: 18px; text-align: center; }
-  .chat-disclaimer { font-size: .78rem; color: var(--text-muted); display: flex; gap: .5rem; align-items: flex-start; padding-top: .4rem; border-top: 1px dashed var(--border); line-height: 1.45; }
-  .chat-disclaimer i { color: var(--primary); flex-shrink: 0; margin-top: .1rem; }
+  .chat-body {
+    padding: 1rem 1.1rem 1.1rem;
+    overflow-y: auto;
+    display: flex; flex-direction: column; gap: .85rem;
+  }
+  .chat-msg p {
+    margin: 0;
+    font-size: .92rem;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--primary-light);
+    padding: .8rem .95rem;
+    border-radius: 12px;
+    border-top-left-radius: 4px;
+  }
+  .chat-msg strong { color: var(--primary-dark); }
+
+  .chat-actions {
+    display: flex; flex-direction: column; gap: .45rem;
+  }
+  .chat-action {
+    display: flex; align-items: center; gap: .7rem;
+    padding: .6rem .8rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font-size: .9rem; font-weight: 500;
+    text-decoration: none;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .chat-action:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+  .chat-action i {
+    color: var(--primary); font-size: 1rem;
+    width: 18px; text-align: center;
+  }
+  .chat-disclaimer {
+    font-size: .78rem;
+    color: var(--text-muted);
+    display: flex; gap: .5rem; align-items: flex-start;
+    padding-top: .4rem;
+    border-top: 1px dashed var(--border);
+    line-height: 1.45;
+  }
+  .chat-disclaimer i {
+    color: var(--primary); flex-shrink: 0; margin-top: .1rem;
+  }
 
   @media (max-width: 480px) {
-    .chat-fab { right: 14px; bottom: 14px; padding: .45rem .85rem .45rem .45rem; font-size: .8rem; }
+    .chat-fab {
+      left: 14px; bottom: 14px;
+      padding: .45rem .85rem .45rem .45rem;
+      font-size: .8rem;
+    }
     .chat-fab i { width: 28px; height: 28px; font-size: .95rem; }
-    .chat-panel { right: 14px; left: 14px; bottom: 74px; width: auto; max-width: none; }
+    .chat-panel {
+      left: 14px; right: 14px;
+      bottom: 74px;
+      width: auto; max-width: none;
+    }
   }
 
   @media (max-width: 640px) {
@@ -377,14 +505,12 @@
   </div>
 </section>
 
-<!-- ============ РАЗДЕЛ С ПАМЯТКАМИ (СКАЧИВАНИЕ) ============ -->
 <section id="materials" class="materials-section">
   <div class="container">
     <h2 class="section-title">Памятки для скачивания</h2>
     <p class="section-subtitle">Распечатайте или сохраните в телефон. Эти материалы помогут вам и вашим близким в трудную минуту.</p>
     <div class="prev-grid">
       
-      <!-- Карточка 1 -->
       <a href="files/memo_caregiver.pdf" class="download-card" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="download-icon">📄</div>
@@ -394,7 +520,6 @@
         <span class="download-btn">Скачать PDF</span>
       </a>
 
-      <!-- Карточка 2 -->
       <a href="files/memo_patient.pdf" class="download-card" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="download-icon">📝</div>
@@ -476,47 +601,48 @@
 
 <!-- ============ ЛИНИЯ ДОВЕРИЯ ============ -->
 <button class="chat-fab" id="chatToggle" aria-label="Открыть линию доверия" aria-expanded="false" aria-controls="chatPanel">
-  <i>♡</i>
+  <i class="bi bi-chat-dots"></i>
   <span>Линия доверия</span>
 </button>
 
 <div class="chat-panel" id="chatPanel" role="dialog" aria-labelledby="chatTitle" aria-hidden="true">
   <div class="chat-head">
     <div class="chat-head-info">
-      <div class="chat-avatar">♡</div>
+      <div class="chat-avatar"><i class="bi bi-heart-pulse"></i></div>
       <div>
         <strong id="chatTitle">Линия доверия</strong>
         <small>Проект «Забота рядом»</small>
       </div>
     </div>
-    <button class="chat-close" id="chatClose" aria-label="Закрыть">
-      <i>✕</i>
+    <button class="chat-close" id="chatClose" aria-label="Закрыть чат">
+      <i class="bi bi-x-lg"></i>
     </button>
   </div>
   <div class="chat-body">
     <div class="chat-msg">
       <p>
-        Здравствуйте! Если вам нужна помощь, поддержка или вы просто хотите выговориться — мы рядом.
+        Здравствуйте! Мы — авторы проекта <strong>«Забота рядом»</strong>.
+        Если остались вопросы о деменции или о нашем исследовании — напишите нам на почту.
       </p>
     </div>
     <div class="chat-actions">
-      <!-- ЗАМЕНИТЕ email@example.com на вашу почту -->
-      <a class="chat-action" href="mailto:email@example.com">
-        <i>✉</i>
-        <span>Написать нам на почту</span>
-      </a>
-      <a class="chat-action" href="tel:88011001611">
-        <i>📞</i>
-        <span>Телефон доверия (круглосуточно)</span>
+      <!-- Твоя почта -->
+      <a class="chat-action" href="mailto:pamiatradom@gmail.com">
+        <i class="bi bi-envelope"></i>
+        <span>Написать на почту</span>
       </a>
       <a class="chat-action" href="#materials" data-chat-close>
-        <i>⬇</i>
+        <i class="bi bi-file-earmark-pdf"></i>
         <span>Скачать памятки</span>
+      </a>
+      <a class="chat-action" href="#survey" data-chat-close>
+        <i class="bi bi-clipboard-check"></i>
+        <span>Пройти тесты</span>
       </a>
     </div>
     <div class="chat-disclaimer">
-      <i>i</i>
-      <span>Если ситуация угрожает жизни, звоните <strong>103</strong>. Линия доверия не заменяет врача.</span>
+      <i class="bi bi-shield-check"></i>
+      <span>Чат не заменяет консультацию врача. При тревожных симптомах — вызывайте скорую.</span>
     </div>
   </div>
 </div>
@@ -546,7 +672,9 @@
     chatBtn.setAttribute('aria-expanded', String(open));
   }
 
-  chatBtn.addEventListener('click', () => setChat(!chatPanel.classList.contains('open')));
+  chatBtn.addEventListener('click', () => {
+    setChat(!chatPanel.classList.contains('open'));
+  });
   chatClose.addEventListener('click', () => setChat(false));
 
   chatPanel.querySelectorAll('[data-chat-close]').forEach(a => {
