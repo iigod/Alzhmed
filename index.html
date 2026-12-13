@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: blob:; base-uri 'self'; form-action 'self'; object-src 'none';" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none';" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Деменция: понимание и забота | Память рядом</title>
 <meta name="description" content="Информационный проект «Память рядом». Поддержка для тех, кто заботится о близком с деменцией. Правила общения, организация ухода, профилактика.">
@@ -379,30 +379,31 @@
   </div>
 </section>
 
+<!-- РАЗДЕЛ С ПАМЯТКАМИ (ОТКРЫТИЕ В НОВОМ ОКНЕ) -->
 <section id="materials" class="materials-section">
   <div class="container">
     <h2 class="section-title">Памятки для скачивания</h2>
-    <p class="section-subtitle">Распечатайте или сохраните в телефон. Эти материалы помогут вам и вашим близким в трудную минуту.</p>
+    <p class="section-subtitle">Нажмите на карточку, чтобы открыть файл. Затем сохраните его через меню браузера (кнопка «Поделиться»).</p>
     <div class="prev-grid">
       
-      <!-- Добавили класс js-download -->
-      <a href="files/memo_caregiver.pdf" class="download-card js-download" data-filename="Памятка_для_родственников.pdf">
+      <!-- Обычная ссылка с target="_blank" -->
+      <a href="files/memo_caregiver.pdf" class="download-card" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="download-icon">📄</div>
           <h3>Памятка для родственников</h3>
           <p>Главные правила общения, безопасный быт и профилактика выгорания. Формат А5.</p>
         </div>
-        <span class="download-btn">Скачать PDF</span>
+        <span class="download-btn">Открыть PDF</span>
       </a>
 
-      <!-- Добавили класс js-download -->
-      <a href="files/memo_patient.pdf" class="download-card js-download" data-filename="Карточка_для_пожилого.pdf">
+      <!-- Обычная ссылка с target="_blank" -->
+      <a href="files/memo_patient.pdf" class="download-card" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="download-icon">📝</div>
           <h3>Карточка для пожилого</h3>
           <p>Крупный шрифт, контакты близких и правила на каждый день. Формат А5 (сложить пополам).</p>
         </div>
-        <span class="download-btn">Скачать PDF</span>
+        <span class="download-btn">Открыть PDF</span>
       </a>
 
     </div>
@@ -555,55 +556,6 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && chatPanel.classList.contains('open')) setChat(false);
-  });
-
-  /* ====================================================
-     СКРИПТ ДЛЯ ПРИНУДИТЕЛЬНОГО СКАЧИВАНИЯ PDF (ОБХОД SAFARI)
-     ==================================================== */
-  document.querySelectorAll('.js-download').forEach(link => {
-    link.addEventListener('click', async function(e) {
-      e.preventDefault(); // Отменяем стандартное поведение ссылки
-      
-      const url = this.getAttribute('href');
-      const filename = this.getAttribute('data-filename') || 'file.pdf';
-      const btnText = this.querySelector('.download-btn');
-      const originalText = btnText.innerText;
-      
-      // Показываем пользователю, что идет загрузка
-      btnText.innerText = 'Загрузка...';
-
-      try {
-        // Загружаем файл как данные (Blob)
-        const response = await fetch(url);
-        if (!response.ok) throw new Error('Ошибка сети');
-        
-        const blob = await response.blob();
-        
-        // Создаем временную ссылку для скачивания
-        const blobUrl = window.URL.createObjectURL(blob);
-        const tempLink = document.createElement('a');
-        tempLink.href = blobUrl;
-        tempLink.download = filename;
-        
-        // Добавляем в DOM, кликаем и убираем
-        document.body.appendChild(tempLink);
-        tempLink.click();
-        document.body.removeChild(tempLink);
-        
-        // Очищаем память
-        window.URL.revokeObjectURL(blobUrl);
-        btnText.innerText = 'Скачано ✓';
-        
-        setTimeout(() => { btnText.innerText = originalText; }, 3000);
-
-      } catch (error) {
-        console.error('Ошибка скачивания:', error);
-        // Если fetch не сработал (например, из-за локального открытия), 
-        // открываем в новой вкладке как запасной вариант
-        window.open(url, '_blank');
-        btnText.innerText = originalText;
-      }
-    });
   });
 </script>
 </body>
