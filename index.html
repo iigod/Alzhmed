@@ -425,6 +425,15 @@
     .hero h1 { color: #000 !important; }
     .section-title { color: #000 !important; }
     .definition-box, .highlight { background: #f5f5f5 !important; color: #000 !important; }
+
+    /* ==== Печать только «памяток» (по кнопке) ==== */
+    body.printing-materials > *:not(#materials):not(#memo) { display: none !important; }
+    body.printing-materials #materials,
+    body.printing-materials #memo { display: block !important; padding: 15px 0 !important; }
+    body.printing-materials #materials .download-btn { display: none !important; }
+    body.printing-materials #materials .section-subtitle,
+    body.printing-materials #memo .section-subtitle,
+    body.printing-materials #memo .checklist li { color: #000 !important; }
   }
 
   @media (max-width: 480px) {
@@ -894,7 +903,7 @@
     const start = performance.now();
     function tick(now) {
       const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3); /* ease-out cubic */
+      const eased = 1 - Math.pow(1 - progress, 3);
       el.textContent = Math.floor(eased * target);
       if (progress < 1) requestAnimationFrame(tick);
       else el.textContent = target;
@@ -946,7 +955,13 @@
   /* ================== ПЕЧАТЬ ================== */
   const printBtn = document.getElementById('printBtn');
   if (printBtn) {
-    printBtn.addEventListener('click', () => window.print());
+    printBtn.addEventListener('click', () => {
+      document.body.classList.add('printing-materials');
+      window.print();
+    });
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('printing-materials');
+    });
   }
 
   /* ================== ПЕРЕВОД (RU / BE) ================== */
@@ -1113,7 +1128,6 @@
   };
 
   const langToggle = document.getElementById('langToggle');
-  const docTitle = document.title;
 
   function applyLang(lang) {
     currentLang = lang;
