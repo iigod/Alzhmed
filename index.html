@@ -316,16 +316,17 @@
     backface-visibility: hidden; -webkit-backface-visibility: hidden;
     border-radius: 14px;
     display: grid; place-items: center;
-    font-size: 2rem;
+    line-height: 1;
   }
   .game-card-front {
     background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-    color: #fff; font-weight: 700; font-size: 1.4rem;
+    color: #fff; font-weight: 700; font-size: 2rem;
     box-shadow: 0 4px 12px rgba(74, 124, 89, 0.25);
   }
   .game-card-back {
     background: var(--primary-light); border: 2px solid var(--primary);
     transform: rotateY(180deg);
+    font-size: 3rem;
   }
   .game-card.matched .game-card-back {
     background: var(--accent-light); border-color: var(--accent);
@@ -380,6 +381,51 @@
     transition: all 0.15s;
   }
   .plan-reset:hover { border-color: var(--primary); color: var(--primary-dark); }
+
+  /* Custom plan items */
+  .plan-list li.custom-item {
+    display: flex; align-items: center; gap: 6px;
+  }
+  .plan-list li.custom-item label {
+    flex: 1; min-width: 0;
+  }
+  .plan-list li.custom-item label span {
+    overflow-wrap: anywhere; word-break: break-word;
+  }
+  .plan-del-btn {
+    background: transparent; border: none; color: var(--text-muted);
+    cursor: pointer; width: 32px; height: 32px;
+    border-radius: 50%; display: inline-flex; align-items: center;
+    justify-content: center; font-size: 1.2rem; line-height: 1;
+    transition: background 0.15s, color 0.15s;
+    flex-shrink: 0; font-family: inherit;
+  }
+  .plan-del-btn:hover { background: #FEE2E2; color: #B91C1C; }
+
+  .plan-add-form {
+    display: flex; gap: 8px; margin-top: 14px;
+  }
+  .plan-new-input {
+    flex: 1; padding: 10px 14px;
+    border: 1px solid var(--border); border-radius: 10px;
+    font-family: inherit; font-size: 0.95rem;
+    background: var(--surface); color: var(--text);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .plan-new-input:focus {
+    outline: none; border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+  }
+  .plan-add-btn {
+    background: var(--primary); color: #fff;
+    border: none; width: 44px; height: 44px;
+    border-radius: 10px; font-size: 1.5rem; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+  .plan-add-btn:hover { background: var(--primary-dark); }
 
   /* ---------- SHARE ---------- */
   .share-row {
@@ -644,7 +690,9 @@
     .section-subtitle { margin-bottom: 30px; }
     .stat-value { font-size: 2rem; }
     .game-grid { gap: 8px; }
-    .game-card-front, .game-card-back { font-size: 1.6rem; border-radius: 10px; }
+    .game-card-front { font-size: 1.5rem; }
+    .game-card-back { font-size: 2.4rem; }
+    .game-card-front, .game-card-back { border-radius: 10px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -907,6 +955,11 @@
     <p class="section-subtitle" data-i18n="plan.subtitle">Отмечайте, что уже сделали сегодня — план сохраняется в браузере.</p>
     <div class="plan-card">
       <ul class="plan-list" id="planList"></ul>
+      <ul class="plan-list" id="planCustomList"></ul>
+      <form class="plan-add-form" id="planAddForm">
+        <input type="text" id="planNewInput" class="plan-new-input" placeholder="Добавить свою заметку..." maxlength="120" autocomplete="off">
+        <button type="submit" class="plan-add-btn" id="planAddBtn" aria-label="Добавить" title="Добавить">+</button>
+      </form>
       <div class="plan-progress">
         <div class="plan-progress-bar"><div class="plan-progress-fill" id="planFill"></div></div>
         <span id="planCount">0 / 8</span>
@@ -1347,13 +1400,26 @@
   if (gameResetBtn) gameResetBtn.addEventListener('click', initGame);
 
   /* ================== ЧЕК-ЛИСТ «МОЙ ПЛАН ЗАБОТЫ» ================== */
-  const PLAN_COUNT = 8;
+  const PLAN_DEFAULT_COUNT = 8;
+  const PLAN_CUSTOM_KEY = 'carePlanCustom';
+  let planCustomItems = [];
+
+  function loadPlanCustom() {
+    try {
+      planCustomItems = JSON.parse(localStorage.getItem(PLAN_CUSTOM_KEY) || '[]');
+      if (!Array.isArray(planCustomItems)) planCustomItems = [];
+    } catch (e) { planCustomItems = []; }
+  }
+
+  function savePlanCustom() {
+    localStorage.setItem(PLAN_CUSTOM_KEY, JSON.stringify(planCustomItems));
+  }
 
   function buildPlan() {
     const list = document.getElementById('planList');
     if (!list) return;
     list.innerHTML = '';
-    for (let i = 1; i <= PLAN_COUNT; i++) {
+    for (let i = 1; i <= PLAN_DEFAULT_COUNT; i++) {
       const li = document.createElement('li');
       li.innerHTML = '<label><input type="checkbox" data-plan-index="' + i + '"><span data-i18n="plan.' + i + '"></span></label>';
       list.appendChild(li);
@@ -1366,6 +1432,9 @@
       });
     } catch (e) {}
     list.addEventListener('change', savePlan);
+
+    loadPlanCustom();
+    renderCustomItems();
     updatePlanProgress();
   }
 
@@ -1380,25 +1449,76 @@
     updatePlanProgress();
   }
 
+  function renderCustomItems() {
+    const customList = document.getElementById('planCustomList');
+    if (!customList) return;
+    customList.innerHTML = '';
+    const delLabel = currentLang === 'be' ? 'Выдаліць' : 'Удалить';
+    planCustomItems.forEach((item, idx) => {
+      const li = document.createElement('li');
+      li.className = 'custom-item';
+      li.innerHTML =
+        '<label><input type="checkbox" ' + (item.checked ? 'checked' : '') + '><span></span></label>' +
+        '<button type="button" class="plan-del-btn" aria-label="' + delLabel + '" title="' + delLabel + '">×</button>';
+      li.querySelector('span').textContent = item.text;
+      li.querySelector('input').addEventListener('change', (e) => {
+        planCustomItems[idx].checked = e.target.checked;
+        savePlanCustom();
+        updatePlanProgress();
+      });
+      li.querySelector('.plan-del-btn').addEventListener('click', () => {
+        planCustomItems.splice(idx, 1);
+        savePlanCustom();
+        renderCustomItems();
+        updatePlanProgress();
+      });
+      customList.appendChild(li);
+    });
+  }
+
   function updatePlanProgress() {
     const list = document.getElementById('planList');
+    const customList = document.getElementById('planCustomList');
     if (!list) return;
-    const checked = list.querySelectorAll('input:checked').length;
+    const defaultChecked = list.querySelectorAll('input:checked').length;
+    const customChecked = customList ? customList.querySelectorAll('input:checked').length : 0;
+    const total = PLAN_DEFAULT_COUNT + planCustomItems.length;
+    const checked = defaultChecked + customChecked;
     const fill = document.getElementById('planFill');
     const count = document.getElementById('planCount');
-    if (fill) fill.style.width = (checked / PLAN_COUNT * 100) + '%';
-    if (count) count.textContent = checked + ' / ' + PLAN_COUNT;
+    if (fill) fill.style.width = (total > 0 ? (checked / total * 100) : 0) + '%';
+    if (count) count.textContent = checked + ' / ' + total;
   }
 
   const planResetBtn = document.getElementById('planReset');
   if (planResetBtn) {
     planResetBtn.addEventListener('click', () => {
       localStorage.removeItem('carePlan');
+      localStorage.removeItem(PLAN_CUSTOM_KEY);
+      planCustomItems = [];
       const list = document.getElementById('planList');
       if (list) {
         list.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
       }
+      renderCustomItems();
       updatePlanProgress();
+    });
+  }
+
+  const planAddForm = document.getElementById('planAddForm');
+  if (planAddForm) {
+    planAddForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('planNewInput');
+      if (!input) return;
+      const text = (input.value || '').trim().slice(0, 120);
+      if (!text) return;
+      planCustomItems.push({ text: text, checked: false });
+      savePlanCustom();
+      renderCustomItems();
+      updatePlanProgress();
+      input.value = '';
+      input.focus();
     });
   }
 
@@ -1609,6 +1729,18 @@
       : 'Деменция: понимание и забота | Память рядом';
     langToggle.textContent = lang === 'ru' ? 'BY' : 'RU';
     localStorage.setItem('lang', lang);
+
+    const planInput = document.getElementById('planNewInput');
+    if (planInput) {
+      planInput.placeholder = lang === 'be' ? 'Дадаць сваю заўвагу...' : 'Добавить свою заметку...';
+    }
+    const planAddBtn = document.getElementById('planAddBtn');
+    if (planAddBtn) {
+      const addLabel = lang === 'be' ? 'Дадаць' : 'Добавить';
+      planAddBtn.setAttribute('aria-label', addLabel);
+      planAddBtn.title = addLabel;
+    }
+    renderCustomItems();
     updateTip();
   }
 
