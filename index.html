@@ -54,6 +54,37 @@
 
   .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
+  /* ---------- SCROLL PROGRESS BAR ---------- */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    z-index: 200;
+    transition: width 0.1s linear;
+    pointer-events: none;
+    border-radius: 0 3px 3px 0;
+  }
+
+  /* ---------- REVEAL ON SCROLL ---------- */
+  .reveal { opacity: 0; }
+  .revealing { animation: revealIn 0.65s ease forwards; }
+  @keyframes revealIn {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- HERO ENTRANCE ---------- */
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero h1 { animation: heroIn 0.8s ease both; animation-delay: 0.1s; }
+  .hero p { animation: heroIn 0.8s ease both; animation-delay: 0.3s; }
+  .hero .btn { animation: heroIn 0.8s ease both; animation-delay: 0.5s; }
+
   /* ---------- HEADER ---------- */
   header {
     position: sticky; top: 0; z-index: 100;
@@ -76,6 +107,11 @@
     width: 34px; height: 34px; border-radius: 50%;
     background: var(--primary); display: grid; place-items: center;
     color: #fff; font-size: 1.1rem;
+    animation: logoBeat 3.2s ease-in-out infinite;
+  }
+  @keyframes logoBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
   }
 
   .nav-right { display: flex; align-items: center; gap: 12px; }
@@ -243,6 +279,7 @@
     transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
   }
   .btn-print:hover { background: #B8905C; transform: translateY(-2px); box-shadow: 0 8px 22px rgba(212, 165, 116, 0.45); }
+  .btn-print:active { transform: translateY(0); }
   .btn-print i { font-size: 1.1rem; }
 
   /* Footer */
@@ -271,6 +308,14 @@
     box-shadow: 0 8px 24px rgba(74, 124, 89, .16);
     transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
     font-family: inherit;
+  }
+  .chat-fab:not([aria-expanded="true"]) {
+    animation: pulseRing 2.6s infinite;
+  }
+  @keyframes pulseRing {
+    0% { box-shadow: 0 8px 24px rgba(74, 124, 89, .16), 0 0 0 0 rgba(74, 124, 89, .45); }
+    70% { box-shadow: 0 8px 24px rgba(74, 124, 89, .16), 0 0 0 14px rgba(74, 124, 89, 0); }
+    100% { box-shadow: 0 8px 24px rgba(74, 124, 89, .16), 0 0 0 0 rgba(74, 124, 89, 0); }
   }
   .chat-fab i {
     font-size: 1.05rem;
@@ -411,9 +456,35 @@
     color: var(--primary); flex-shrink: 0; margin-top: .1rem;
   }
 
-  /* ---------- PRINT ---------- */
+  /* ---------- TOAST ---------- */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--primary-dark);
+    color: #fff;
+    padding: 14px 24px;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    z-index: 300;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    font-size: 0.95rem;
+    max-width: min(90vw, 500px);
+    text-align: center;
+    font-weight: 500;
+    line-height: 1.4;
+    pointer-events: none;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ---------- PRINT (обычное Ctrl+P — чистая версия страницы) ---------- */
   @media print {
-    header, footer, .chat-fab, .chat-panel, .nav-actions,
+    header, footer, .chat-fab, .chat-panel, .nav-actions, .scroll-progress, .toast,
     #tip-of-day, #survey, .print-bar, .hero .btn { display: none !important; }
     body { background: #fff !important; color: #000 !important; font-size: 11pt !important; }
     section { padding: 15px 0 !important; page-break-inside: avoid; }
@@ -422,18 +493,12 @@
     }
     a { color: #000 !important; text-decoration: none !important; }
     .hero { background: none !important; padding: 20px 0 !important; border: none !important; }
-    .hero h1 { color: #000 !important; }
+    .hero h1 { color: #000 !important; animation: none !important; opacity: 1 !important; }
+    .hero p { animation: none !important; opacity: 1 !important; }
     .section-title { color: #000 !important; }
     .definition-box, .highlight { background: #f5f5f5 !important; color: #000 !important; }
-
-    /* ==== Печать только «памяток» (по кнопке) ==== */
-    body.printing-materials > *:not(#materials):not(#memo) { display: none !important; }
-    body.printing-materials #materials,
-    body.printing-materials #memo { display: block !important; padding: 15px 0 !important; }
-    body.printing-materials #materials .download-btn { display: none !important; }
-    body.printing-materials #materials .section-subtitle,
-    body.printing-materials #memo .section-subtitle,
-    body.printing-materials #memo .checklist li { color: #000 !important; }
+    .reveal { opacity: 1 !important; }
+    .revealing { animation: none !important; }
   }
 
   @media (max-width: 480px) {
@@ -448,6 +513,7 @@
       bottom: 74px;
       width: auto; max-width: none;
     }
+    .toast { bottom: 90px; font-size: 0.88rem; padding: 12px 18px; }
   }
 
   @media (max-width: 720px) {
@@ -466,6 +532,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1 !important; }
+    .revealing { animation: none !important; }
+    .hero h1, .hero p, .hero .btn { opacity: 1 !important; }
   }
 </style>
 </head>
@@ -853,6 +922,93 @@
     });
   });
 
+  /* ================== SCROLL PROGRESS BAR ================== */
+  const progressBar = document.createElement('div');
+  progressBar.className = 'scroll-progress';
+  document.body.appendChild(progressBar);
+
+  let ticking = false;
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateProgress);
+      ticking = true;
+    }
+  }, { passive: true });
+  updateProgress();
+
+  /* ================== REVEAL ON SCROLL ================== */
+  const revealTargets = document.querySelectorAll(
+    '.card, .tip-card, .prev-card, .memo-col, .stat-item, .survey-card-link, .download-card, .tip-day-card'
+  );
+  revealTargets.forEach(el => el.classList.add('reveal'));
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          el.classList.remove('reveal');
+          el.classList.add('revealing');
+          setTimeout(() => el.classList.remove('revealing'), 750);
+          revealObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+
+    revealTargets.forEach(el => revealObserver.observe(el));
+  } else {
+    revealTargets.forEach(el => el.classList.remove('reveal'));
+  }
+
+  /* ================== ТОСТ-УВЕДОМЛЕНИЕ ================== */
+  function showToast(text, duration) {
+    duration = duration || 4000;
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = text;
+    document.body.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('show'));
+    setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 400);
+    }, duration);
+  }
+
+  /* ================== ПЕЧАТЬ ПАМЯТОК (открываем PDF) ================== */
+  const printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', () => {
+      const pdfs = [
+        { url: 'files/memo_caregiver.pdf', name: 'Памятка для родственников' },
+        { url: 'files/memo_patient.pdf', name: 'Карточка для пожилого' }
+      ];
+      const failed = [];
+      let processed = 0;
+
+      pdfs.forEach((pdf, i) => {
+        setTimeout(() => {
+          const w = window.open(pdf.url, '_blank');
+          if (!w) failed.push(pdf.name);
+          processed++;
+          if (processed === pdfs.length) {
+            if (failed.length > 0) {
+              showToast('Не удалось открыть: ' + failed.join(', ') + '. Разрешите всплывающие окна или откройте файлы вручную ниже.', 6000);
+            } else {
+              showToast('Памятки открыты в новых вкладках. Нажмите Ctrl+P в каждой вкладке, чтобы распечатать.', 5000);
+            }
+          }
+        }, i * 600);
+      });
+    });
+  }
+
   /* ================== ЛИНИЯ ДОВЕРИЯ ================== */
   const chatBtn = document.getElementById('chatToggle');
   const chatPanel = document.getElementById('chatPanel');
@@ -952,21 +1108,8 @@
     }
   }
 
-  /* ================== ПЕЧАТЬ ================== */
-  const printBtn = document.getElementById('printBtn');
-  if (printBtn) {
-    printBtn.addEventListener('click', () => {
-      document.body.classList.add('printing-materials');
-      window.print();
-    });
-    window.addEventListener('afterprint', () => {
-      document.body.classList.remove('printing-materials');
-    });
-  }
-
   /* ================== ПЕРЕВОД (RU / BE) ================== */
   const I18N = {
-    /* NAV */
     "nav.logo": { ru: "Память рядом", be: "Памяць побач" },
     "nav.about": { ru: "О деменции", be: "Пра дэменцыю" },
     "nav.communication": { ru: "Общение", be: "Зносіны" },
@@ -977,15 +1120,12 @@
     "nav.materials": { ru: "Памятки", be: "Памяткі" },
     "nav.survey": { ru: "Тесты", be: "Тэсты" },
 
-    /* HERO */
     "hero.title": { ru: "Деменция — это не просто «плохая память»", be: "Дэменцыя — гэта не проста «дрэнная памяць»" },
     "hero.subtitle": { ru: "Информация и поддержка для тех, кто заботится о близком человеке. Простые правила общения, организация дня и забота о себе — в одном месте.", be: "Інфармацыя і падтрымка для тых, хто клапоціцца пра блізкага чалавека. Простыя правілы зносін, арганізацыя дня і клопат пра сябе — у адным месцы." },
     "hero.cta": { ru: "Пройти тесты", be: "Прайсці тэсты" },
 
-    /* TIP OF DAY */
     "tips.label": { ru: "Совет дня", be: "Парада дня" },
 
-    /* STATS */
     "stats.title": { ru: "Деменция в цифрах", be: "Дэменцыя ў лічбах" },
     "stats.subtitle": { ru: "Масштаб проблемы, которую важно понимать", be: "Маштаб праблемы, якую важна разумець" },
     "stats.1.label": { ru: "человек в мире живут с деменцией", be: "чалавек у свеце жывуць з дэменцыяй" },
@@ -993,7 +1133,6 @@
     "stats.3.label": { ru: "случаев связаны с факторами, на которые можно повлиять", be: "выпадкаў звязаны з фактарамі, на якія можна паўплываць" },
     "stats.4.label": { ru: "случаев — болезнь Альцгеймера", be: "выпадкаў — хвароба Альцгеймера" },
 
-    /* ABOUT */
     "about.title": { ru: "Вы не одни: понимание деменции", be: "Вы не адны: разуменне дэменцыі" },
     "about.subtitle": { ru: "Что происходит с близким человеком и почему это важно понимать", be: "Што адбываецца з блізкім чалавекам і чаму гэта важна разумець" },
     "about.def1.term": { ru: "Деменция", be: "Дэменцыя" },
@@ -1004,7 +1143,6 @@
     "about.highlight.term": { ru: "Важно:", be: "Важна:" },
     "about.highlight.body": { ru: " невролог и психиатр — обязательные специалисты для своевременной диагностики и подбора терапии. Официальный диагноз также открывает доступ к льготам, техническим средствам реабилитации и помощи от государства.", be: " неўролаг і псіхіятр — абавязковыя спецыялісты для своечасовай дыягностыкі і падбору тэрапіі. Афіцыйны дыягназ таксама адкрывае доступ да льгот, тэхнічных сродкаў рэабілітацыі і дапамогі ад дзяржавы." },
 
-    /* COMMUNICATION */
     "communication.title": { ru: "Как общаться, чтобы вас поняли", be: "Як весці зносіны, каб вас зразумелі" },
     "communication.subtitle": { ru: "Нарушения речи и понимания — одни из самых трудных моментов для семьи. Вот проверенные приёмы, которые облегчают разговор.", be: "Парушэнні мовы і разумення — адны з самых цяжкіх момантаў для сям'і. Вось правераныя прыёмы, якія палягчаюць размову." },
     "communication.1.title": { ru: "Говорите спокойно и просто", be: "Гаварыце спакойна і проста" },
@@ -1018,7 +1156,6 @@
     "communication.5.title": { ru: "Опирайтесь на прошлое", be: "Апірайцеся на мінулае" },
     "communication.5.body": { ru: "Долговременная память часто сохраняется лучше кратковременной. Говорите о детстве, молодости, семейных историях.", be: "Доўгатэрміновая памяць часта захоўваецца лепш за кароткатэрміновую. Гаварыце пра дзяцінства, маладосць, сямейныя гісторыі." },
 
-    /* DAILY */
     "daily.title": { ru: "Как сделать день предсказуемым и безопасным", be: "Як зрабіць дзень прадказальным і бяспечным" },
     "daily.subtitle": { ru: "Для человека с деменцией рутина — источник спокойствия. Несколько практических шагов для близких.", be: "Для чалавека з дэменцыяй руціна — крыніца спакою. Некалькі практычных крокаў для блізкіх." },
     "daily.1.term": { ru: "Поддерживайте постоянный распорядок.", be: "Падтрымлівайце пастаянны распарадак." },
@@ -1032,7 +1169,6 @@
     "daily.5.term": { ru: "Обеспечьте безопасность, но не изолируйте.", be: "Забяспечце бяспеку, але не ізалюйце." },
     "daily.5.body": { ru: " Убирайте очевидные риски, но сохраняйте как можно больше пространства для независимости.", be: " Прыбірайце відавочныя рызыкі, але захоўвайце як мага больш прасторы для незалежнасці." },
 
-    /* SELFCARE */
     "selfcare.title": { ru: "Забота о себе — не роскошь, а необходимость", be: "Клопат пра сябе — не раскоша, а неабходнасць" },
     "selfcare.subtitle": { ru: "Уход за близким с деменцией — тяжёлый и долгий путь. Выгорание ухаживающего — реальный риск.", be: "Догляд за блізкім з дэменцыяй — цяжкі і доўгі шлях. Выгаранне таго, хто даглядае, — рэальная рызыка." },
     "selfcare.1.title": { ru: "Просите о помощи", be: "Прасіце пра дапамогу" },
@@ -1042,7 +1178,6 @@
     "selfcare.3.title": { ru: "Помните о своих потребностях", be: "Памятайце пра свае патрэбы" },
     "selfcare.3.body": { ru: "Сон, отдых и личное время — не «эгоизм», а условие того, чтобы вы могли продолжать заботиться о близком без ущерба для себя.", be: "Сон, адпачынак і асабісты час — не «эгаізм», а ўмова таго, каб вы маглі працягваць клапаціцца пра блізкага без шкоды для сябе." },
 
-    /* PREVENTION */
     "prevention.title": { ru: "Профилактика деменции в пожилом возрасте", be: "Прафілактыка дэменцыі ў сталым узросце" },
     "prevention.subtitle": { ru: "До 45% случаев деменции связаны с факторами, на которые можно повлиять. Эффект даёт сочетание нескольких направлений.", be: "Да 45% выпадкаў дэменцыі звязаны з фактарамі, на якія можна паўплываць. Эфект дае спалучэнне некалькіх напрамкаў." },
     "prevention.1.title": { ru: "Физическая активность", be: "Фізічная актыўнасць" },
@@ -1054,7 +1189,6 @@
     "prevention.4.title": { ru: "Контроль здоровья", be: "Кантроль здароўя" },
     "prevention.4.body": { ru: "Следите за давлением и диабетом, корректируйте нарушения слуха и зрения, откажитесь от курения и ограничьте алкоголь.", be: "Сачыце за ціскам і дыябетам, карэктуйце парушэнні слыху і зроку, адмоўцеся ад курэння і абмяжуйце алкаголь." },
 
-    /* HOUSEHOLD */
     "household.title": { ru: "Бытовая профилактика: простые решения на каждый день", be: "Бытавая прафілактыка: простыя рашэнні на кожны дзень" },
     "household.subtitle": { ru: "Немедицинские, бытовые способы поддержать память и ясность ума. Они доступны каждому, не требуют специального оборудования и лекарств — только желание и немного времени.", be: "Немедыцынскія, бытавыя спосабы падтрымаць памяць і яснасць розуму. Яны даступныя кожнаму, не патрабуюць спецыяльнага абсталявання і лекаў — толькі жаданне і трохі часу." },
     "household.1.title": { ru: "Кроссворды и головоломки", be: "Крыжаванкі і галаваломкі" },
@@ -1070,7 +1204,6 @@
     "household.6.title": { ru: "Бытовые дела", be: "Бытавыя справы" },
     "household.6.body": { ru: "Готовьте, ухаживайте за растениями, ходите в магазин, считайте в уме сдачу, планируйте покупки — привычные дела поддерживают самостоятельность и мышление.", be: "Гатуйце, даглядайце расліны, хадзіце ў краму, лічыце ў думках здачу, плануйце пакупкі — прывычныя справы падтрымліваюць самастойнасць і мысленне." },
 
-    /* MATERIALS */
     "materials.title": { ru: "Памятки для скачивания", be: "Памяткі для спампоўвання" },
     "materials.subtitle": { ru: "Распечатайте или сохраните в телефон. Эти материалы помогут вам и вашим близким в трудную минуту.", be: "Раздрукуйце або захавайце ў тэлефон. Гэтыя матэрыялы дапамогуць вам і вашым блізкім у цяжкую хвіліну." },
     "materials.print": { ru: "Распечатать памятки", be: "Раздрукаваць памяткі" },
@@ -1081,7 +1214,6 @@
     "materials.2.body": { ru: "Крупный шрифт, контакты близких и правила на каждый день. Формат А5 (сложить пополам).", be: "Буйны шрыфт, кантакты блізкіх і правілы на кожны дзень. Фармат А5 (скласці напалову)." },
     "materials.2.btn": { ru: "Скачать PDF", be: "Спампаваць PDF" },
 
-    /* MEMO */
     "memo.title": { ru: "Краткая памятка на экране", be: "Кароткая памятка на экране" },
     "memo.subtitle": { ru: "Сохраните или перечитайте — это главное, что важно помнить прямо сейчас", be: "Захавайце або перачытайце — гэта галоўнае, што важна помніць прама зараз" },
     "memo.col1.title": { ru: "Родственникам", be: "Сваякам" },
@@ -1095,7 +1227,6 @@
     "memo.col2.4": { ru: "Контролируйте давление, диабет, слух и зрение.", be: "Кантралюйце ціск, дыябет, слых і зрок." },
     "memo.col2.5": { ru: "Откажитесь от курения и ограничьте алкоголь.", be: "Адмоўцеся ад курэння і абмяжуйце алкаголь." },
 
-    /* SURVEY */
     "survey.title": { ru: "Проверьте свои знания", be: "Праверце свае веды" },
     "survey.subtitle": { ru: "Выберите тему, которая сейчас для вас наиболее актуальна. В конце теста вы получите персональные рекомендации.", be: "Выберыце тэму, якая зараз для вас найбольш актуальная. У канцы тэста вы атрымаеце персанальныя рэкамендацыі." },
     "survey.1.title": { ru: "Мифы и симптомы", be: "Міфы і сімптомы" },
@@ -1108,7 +1239,6 @@
     "survey.3.body": { ru: "Проверьте, всё ли вы делаете для безопасности близкого и защиты от выгорания.", be: "Праверце, ці ўсё вы робіце для бяспекі блізкага і абароны ад выгарання." },
     "survey.3.link": { ru: "Пройти тест →", be: "Прайсці тэст →" },
 
-    /* FOOTER */
     "footer.line1": { ru: "Информационный проект «Память рядом»", be: "Інфармацыйны праект «Памяць побач»" },
     "footer.line2a": { ru: "Разработано при поддержке", be: "Распрацавана пры падтрымцы" },
     "footer.college": { ru: "УО «Слонимский государственный медицинский колледж»", be: "УА «Слонімскі дзяржаўны медыцынскі каледж»" },
@@ -1116,7 +1246,6 @@
     "footer.who": { ru: "ВОЗ о деменции", be: "СААЗ пра дэменцыю" },
     "footer.disclaimer": { ru: "Материал носит информационный характер и не заменяет консультацию врача.", be: "Матэрыял носіць інфармацыйны характар і не замяняе кансультацыю ўрача." },
 
-    /* CHAT */
     "chat.fab": { ru: "Линия доверия", be: "Лінія даверу" },
     "chat.title": { ru: "Линия доверия", be: "Лінія даверу" },
     "chat.subtitle": { ru: "Проект «Память рядом»", be: "Праект «Памяць побач»" },
