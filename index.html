@@ -40,11 +40,12 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; font-size: 100%; }
+  html.font-large { font-size: 125%; }
 
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 18px;
+    font-size: 1.125rem;
     line-height: 1.7;
     color: var(--text);
     background: var(--bg);
@@ -77,12 +78,35 @@
     color: #fff; font-size: 1.1rem;
   }
 
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+
   .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
   .nav-links a {
     color: var(--text-muted); text-decoration: none; font-size: 0.95rem;
     padding: 8px 12px; border-radius: 8px; transition: all 0.2s; white-space: nowrap;
   }
   .nav-links a:hover { background: var(--primary-light); color: var(--primary-dark); }
+
+  .nav-actions { display: flex; gap: 6px; align-items: center; }
+  .nav-action-btn {
+    background: var(--primary-light);
+    border: 1px solid var(--border);
+    color: var(--primary-dark);
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    min-width: 44px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .nav-action-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .nav-action-btn[aria-pressed="true"] { background: var(--primary); color: #fff; border-color: var(--primary); }
 
   /* ---------- HERO ---------- */
   .hero {
@@ -98,8 +122,53 @@
     display: inline-block; background: var(--primary); color: #fff; text-decoration: none;
     font-size: 1.1rem; font-weight: 600; padding: 16px 36px; border-radius: 50px;
     transition: all 0.25s; border: none; cursor: pointer; box-shadow: 0 4px 14px rgba(74, 124, 89, 0.3);
+    font-family: inherit;
   }
   .btn:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(74, 124, 89, 0.4); }
+
+  /* ---------- TIP OF THE DAY ---------- */
+  #tip-of-day { padding: 30px 0; background: var(--accent-light); border-bottom: 1px solid var(--border); }
+  .tip-day-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 24px 30px;
+    border-left: 5px solid var(--accent);
+    box-shadow: var(--shadow);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .tip-day-label { display: inline-block; font-weight: 700; color: var(--primary-dark); font-size: 0.95rem; margin-bottom: 8px; }
+  .tip-day-text { font-size: 1.15rem; color: var(--text); line-height: 1.5; }
+
+  /* ---------- STATS ---------- */
+  #stats { background: var(--primary-light); }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .stat-item {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 28px 18px;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .stat-value {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .stat-label {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
 
   /* ---------- SECTIONS ---------- */
   section { padding: 70px 0; }
@@ -162,6 +231,20 @@
   .download-btn { display: inline-flex; align-items: center; justify-content: center; background: var(--primary-light); color: var(--primary-dark); font-weight: 600; padding: 10px 20px; border-radius: 30px; font-size: 0.95rem; transition: background 0.2s; }
   .download-card:hover .download-btn { background: var(--primary); color: #fff; }
 
+  /* Print button */
+  .print-bar { text-align: center; margin-bottom: 30px; }
+  .btn-print {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: #fff;
+    font-size: 1rem; font-weight: 600;
+    padding: 14px 28px; border-radius: 50px;
+    border: none; cursor: pointer; font-family: inherit;
+    box-shadow: 0 4px 14px rgba(212, 165, 116, 0.35);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-print:hover { background: #B8905C; transform: translateY(-2px); box-shadow: 0 8px 22px rgba(212, 165, 116, 0.45); }
+  .btn-print i { font-size: 1.1rem; }
+
   /* Footer */
   footer { background: #2B3A32; color: #C9D2CC; text-align: center; padding: 40px 20px; font-size: 0.92rem; }
   footer a { color: var(--accent-light); text-decoration: underline; text-underline-offset: 3px; }
@@ -187,6 +270,7 @@
     cursor: pointer;
     box-shadow: 0 8px 24px rgba(74, 124, 89, .16);
     transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+    font-family: inherit;
   }
   .chat-fab i {
     font-size: 1.05rem;
@@ -327,6 +411,22 @@
     color: var(--primary); flex-shrink: 0; margin-top: .1rem;
   }
 
+  /* ---------- PRINT ---------- */
+  @media print {
+    header, footer, .chat-fab, .chat-panel, .nav-actions,
+    #tip-of-day, #survey, .print-bar, .hero .btn { display: none !important; }
+    body { background: #fff !important; color: #000 !important; font-size: 11pt !important; }
+    section { padding: 15px 0 !important; page-break-inside: avoid; }
+    .card, .tip-card, .prev-card, .memo-col, .download-card, .stat-item {
+      box-shadow: none !important; border: 1px solid #999 !important;
+    }
+    a { color: #000 !important; text-decoration: none !important; }
+    .hero { background: none !important; padding: 20px 0 !important; border: none !important; }
+    .hero h1 { color: #000 !important; }
+    .section-title { color: #000 !important; }
+    .definition-box, .highlight { background: #f5f5f5 !important; color: #000 !important; }
+  }
+
   @media (max-width: 480px) {
     .chat-fab {
       left: 14px; bottom: 14px;
@@ -341,14 +441,18 @@
     }
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 720px) {
     .nav-links { display: none; }
+  }
+
+  @media (max-width: 640px) {
     .hero { padding: 56px 0 48px; }
     section { padding: 40px 0; }
     .container { padding: 0 16px; }
     .card, .tip-card, .prev-card, .memo-col, .survey-card-link, .download-card { padding: 24px 20px; }
     .definition-box { padding: 16px; }
     .section-subtitle { margin-bottom: 30px; }
+    .stat-value { font-size: 2rem; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -362,43 +466,83 @@
   <nav class="nav">
     <div class="logo">
       <span class="logo-mark">♡</span>
-      Память рядом
+      <span data-i18n="nav.logo">Память рядом</span>
     </div>
-    <div class="nav-links">
-      <a href="#about">О деменции</a>
-      <a href="#communication">Общение</a>
-      <a href="#daily">Уход</a>
-      <a href="#selfcare">О себе</a>
-      <a href="#prevention">Профилактика</a>
-      <a href="#household">Бытовая профилактика</a>
-      <a href="#materials">Памятки</a>
-      <a href="#survey">Тесты</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#about" data-i18n="nav.about">О деменции</a>
+        <a href="#communication" data-i18n="nav.communication">Общение</a>
+        <a href="#daily" data-i18n="nav.daily">Уход</a>
+        <a href="#selfcare" data-i18n="nav.selfcare">О себе</a>
+        <a href="#prevention" data-i18n="nav.prevention">Профилактика</a>
+        <a href="#household" data-i18n="nav.household">Бытовая профилактика</a>
+        <a href="#materials" data-i18n="nav.materials">Памятки</a>
+        <a href="#survey" data-i18n="nav.survey">Тесты</a>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-action-btn" id="langToggle" aria-label="Сменить язык" title="Сменить язык">BY</button>
+        <button class="nav-action-btn" id="fontToggle" aria-label="Крупный шрифт" aria-pressed="false" title="Крупный шрифт">A+</button>
+      </div>
     </div>
   </nav>
 </header>
 
 <div class="hero">
   <div class="container">
-    <h1>Деменция — это не просто «плохая память»</h1>
-    <p>Информация и поддержка для тех, кто заботится о близком человеке. Простые правила общения, организация дня и забота о себе — в одном месте.</p>
-    <a href="#survey" class="btn">Пройти тесты</a>
+    <h1 data-i18n="hero.title">Деменция — это не просто «плохая память»</h1>
+    <p data-i18n="hero.subtitle">Информация и поддержка для тех, кто заботится о близком человеке. Простые правила общения, организация дня и забота о себе — в одном месте.</p>
+    <a href="#survey" class="btn" data-i18n="hero.cta">Пройти тесты</a>
   </div>
 </div>
 
+<section id="tip-of-day">
+  <div class="container">
+    <div class="tip-day-card">
+      <span class="tip-day-label">💡 <span data-i18n="tips.label">Совет дня</span></span>
+      <p class="tip-day-text" id="tipDayText"></p>
+    </div>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="container">
+    <h2 class="section-title" data-i18n="stats.title">Деменция в цифрах</h2>
+    <p class="section-subtitle" data-i18n="stats.subtitle">Масштаб проблемы, которую важно понимать</p>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-value"><span class="stat-num" data-count="57">0</span>+ млн</div>
+        <div class="stat-label" data-i18n="stats.1.label">человек в мире живут с деменцией</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value"><span class="stat-num" data-count="10">0</span> млн</div>
+        <div class="stat-label" data-i18n="stats.2.label">новых случаев диагностируется каждый год</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value"><span class="stat-num" data-count="45">0</span>%</div>
+        <div class="stat-label" data-i18n="stats.3.label">случаев связаны с факторами, на которые можно повлиять</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value"><span class="stat-num" data-count="60">0</span>–70%</div>
+        <div class="stat-label" data-i18n="stats.4.label">случаев — болезнь Альцгеймера</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="about">
   <div class="container">
-    <h2 class="section-title">Вы не одни: понимание деменции</h2>
-    <p class="section-subtitle">Что происходит с близким человеком и почему это важно понимать</p>
+    <h2 class="section-title" data-i18n="about.title">Вы не одни: понимание деменции</h2>
+    <p class="section-subtitle" data-i18n="about.subtitle">Что происходит с близким человеком и почему это важно понимать</p>
     <div class="card intro-card">
       <div class="definition-box">
-        <strong>Деменция</strong> — это синдром, вызванный заболеваниями головного мозга, при котором нарушаются не только память, но и мышление, способность выполнять повседневные действия и поддерживать социальные связи.
+        <strong data-i18n="about.def1.term">Деменция</strong><span data-i18n="about.def1.body"> — это синдром, вызванный заболеваниями головного мозга, при котором нарушаются не только память, но и мышление, способность выполнять повседневные действия и поддерживать социальные связи.</span>
       </div>
       <div class="definition-box">
-        <strong>Болезнь Альцгеймера</strong> — наиболее распространённая форма деменции: на неё приходится около 60–70% случаев. По данным ВОЗ, в мире насчитывается более 57 миллионов человек с деменцией, и ежегодно диагностируется почти 10 миллионов новых случаев.
+        <strong data-i18n="about.def2.term">Болезнь Альцгеймера</strong><span data-i18n="about.def2.body"> — наиболее распространённая форма деменции: на неё приходится около 60–70% случаев. По данным ВОЗ, в мире насчитывается более 57 миллионов человек с деменцией, и ежегодно диагностируется почти 10 миллионов новых случаев.</span>
       </div>
-      <p style="margin-top: 24px;">Если ваш близкий столкнулся с этим заболеванием, важно понимать: изменения в поведении и общении — не капризы и не «вредность», а проявления болезни. Это понимание — первый шаг к тому, чтобы выстроить жизнь семьи с заботой и уважением к человеку, сохраняя при этом собственные силы.</p>
+      <p style="margin-top: 24px;" data-i18n="about.p">Если ваш близкий столкнулся с этим заболеванием, важно понимать: изменения в поведении и общении — не капризы и не «вредность», а проявления болезни. Это понимание — первый шаг к тому, чтобы выстроить жизнь семьи с заботой и уважением к человеку, сохраняя при этом собственные силы.</p>
       <div class="highlight">
-        <strong>Важно:</strong> невролог и психиатр — обязательные специалисты для своевременной диагностики и подбора терапии. Официальный диагноз также открывает доступ к льготам, техническим средствам реабилитации и помощи от государства.
+        <strong data-i18n="about.highlight.term">Важно:</strong><span data-i18n="about.highlight.body"> невролог и психиатр — обязательные специалисты для своевременной диагностики и подбора терапии. Официальный диагноз также открывает доступ к льготам, техническим средствам реабилитации и помощи от государства.</span>
       </div>
     </div>
   </div>
@@ -406,33 +550,33 @@
 
 <section id="communication" style="background: var(--surface);">
   <div class="container">
-    <h2 class="section-title">Как общаться, чтобы вас поняли</h2>
-    <p class="section-subtitle">Нарушения речи и понимания — одни из самых трудных моментов для семьи. Вот проверенные приёмы, которые облегчают разговор.</p>
+    <h2 class="section-title" data-i18n="communication.title">Как общаться, чтобы вас поняли</h2>
+    <p class="section-subtitle" data-i18n="communication.subtitle">Нарушения речи и понимания — одни из самых трудных моментов для семьи. Вот проверенные приёмы, которые облегчают разговор.</p>
     <div class="tips-grid">
       <div class="tip-card">
         <span class="tip-num">1</span>
-        <h3>Говорите спокойно и просто</h3>
-        <p>Используйте короткие предложения и одну мысль за раз. Дайте собеседнику время понять и ответить.</p>
+        <h3 data-i18n="communication.1.title">Говорите спокойно и просто</h3>
+        <p data-i18n="communication.1.body">Используйте короткие предложения и одну мысль за раз. Дайте собеседнику время понять и ответить.</p>
       </div>
       <div class="tip-card">
         <span class="tip-num">2</span>
-        <h3>Уберите отвлекающие факторы</h3>
-        <p>Выключите телевизор или радио, прежде чем начать разговор, и установите зрительный контакт.</p>
+        <h3 data-i18n="communication.2.title">Уберите отвлекающие факторы</h3>
+        <p data-i18n="communication.2.body">Выключите телевизор или радио, прежде чем начать разговор, и установите зрительный контакт.</p>
       </div>
       <div class="tip-card">
         <span class="tip-num">3</span>
-        <h3>Задавайте простые вопросы</h3>
-        <p>Лучше всего подходят вопросы «да / нет» или выбор из двух вариантов: «Вы хотите белую или синюю рубашку?».</p>
+        <h3 data-i18n="communication.3.title">Задавайте простые вопросы</h3>
+        <p data-i18n="communication.3.body">Лучше всего подходят вопросы «да / нет» или выбор из двух вариантов: «Вы хотите белую или синюю рубашку?».</p>
       </div>
       <div class="tip-card">
         <span class="tip-num">4</span>
-        <h3>Не спорьте и не «проверяйте память»</h3>
-        <p>Вопросы вроде «Ты помнишь, кто я?» или «Ты снова забыл?» ставят человека в неловкое положение и усиливают тревогу.</p>
+        <h3 data-i18n="communication.4.title">Не спорьте и не «проверяйте память»</h3>
+        <p data-i18n="communication.4.body">Вопросы вроде «Ты помнишь, кто я?» или «Ты снова забыл?» ставят человека в неловкое положение и усиливают тревогу.</p>
       </div>
       <div class="tip-card">
         <span class="tip-num">5</span>
-        <h3>Опирайтесь на прошлое</h3>
-        <p>Долговременная память часто сохраняется лучше кратковременной. Говорите о детстве, молодости, семейных историях.</p>
+        <h3 data-i18n="communication.5.title">Опирайтесь на прошлое</h3>
+        <p data-i18n="communication.5.body">Долговременная память часто сохраняется лучше кратковременной. Говорите о детстве, молодости, семейных историях.</p>
       </div>
     </div>
   </div>
@@ -440,15 +584,15 @@
 
 <section id="daily">
   <div class="container">
-    <h2 class="section-title">Как сделать день предсказуемым и безопасным</h2>
-    <p class="section-subtitle">Для человека с деменцией рутина — источник спокойствия. Несколько практических шагов для близких.</p>
+    <h2 class="section-title" data-i18n="daily.title">Как сделать день предсказуемым и безопасным</h2>
+    <p class="section-subtitle" data-i18n="daily.subtitle">Для человека с деменцией рутина — источник спокойствия. Несколько практических шагов для близких.</p>
     <div class="card">
       <ol class="numbered">
-        <li><strong>Поддерживайте постоянный распорядок.</strong> Старайтесь, чтобы гигиенические процедуры, приёмы пищи и сон происходили в одно и то же время.</li>
-        <li><strong>Используйте напоминания и списки дел.</strong> Записывайте встречи, приём лекарств и важные события в блокнот или календарь на видном месте.</li>
-        <li><strong>Поощряйте самостоятельность.</strong> Даже если человек одевается медленно, позвольте ему делать то, что он ещё может сам. Предлагайте помощь мягко.</li>
-        <li><strong>Адаптируйте среду.</strong> Нескользящий коврик в ванной, устойчивый стул для душа, удобная одежда без мелких пуговиц — это снижает риск падений.</li>
-        <li><strong>Обеспечьте безопасность, но не изолируйте.</strong> Убирайте очевидные риски, но сохраняйте как можно больше пространства для независимости.</li>
+        <li><strong data-i18n="daily.1.term">Поддерживайте постоянный распорядок.</strong><span data-i18n="daily.1.body"> Старайтесь, чтобы гигиенические процедуры, приёмы пищи и сон происходили в одно и то же время.</span></li>
+        <li><strong data-i18n="daily.2.term">Используйте напоминания и списки дел.</strong><span data-i18n="daily.2.body"> Записывайте встречи, приём лекарств и важные события в блокнот или календарь на видном месте.</span></li>
+        <li><strong data-i18n="daily.3.term">Поощряйте самостоятельность.</strong><span data-i18n="daily.3.body"> Даже если человек одевается медленно, позвольте ему делать то, что он ещё может сам. Предлагайте помощь мягко.</span></li>
+        <li><strong data-i18n="daily.4.term">Адаптируйте среду.</strong><span data-i18n="daily.4.body"> Нескользящий коврик в ванной, устойчивый стул для душа, удобная одежда без мелких пуговиц — это снижает риск падений.</span></li>
+        <li><strong data-i18n="daily.5.term">Обеспечьте безопасность, но не изолируйте.</strong><span data-i18n="daily.5.body"> Убирайте очевидные риски, но сохраняйте как можно больше пространства для независимости.</span></li>
       </ol>
     </div>
   </div>
@@ -456,20 +600,20 @@
 
 <section id="selfcare" style="background: var(--surface);">
   <div class="container">
-    <h2 class="section-title">Забота о себе — не роскошь, а необходимость</h2>
-    <p class="section-subtitle">Уход за близким с деменцией — тяжёлый и долгий путь. Выгорание ухаживающего — реальный риск.</p>
+    <h2 class="section-title" data-i18n="selfcare.title">Забота о себе — не роскошь, а необходимость</h2>
+    <p class="section-subtitle" data-i18n="selfcare.subtitle">Уход за близким с деменцией — тяжёлый и долгий путь. Выгорание ухаживающего — реальный риск.</p>
     <div class="tips-grid">
       <div class="tip-card">
-        <h3>Просите о помощи</h3>
-        <p>Привлекайте других родственников и друзей, распределяйте задачи. Обращайтесь за консультацией к социальным работникам, психологам, врачам.</p>
+        <h3 data-i18n="selfcare.1.title">Просите о помощи</h3>
+        <p data-i18n="selfcare.1.body">Привлекайте других родственников и друзей, распределяйте задачи. Обращайтесь за консультацией к социальным работникам, психологам, врачам.</p>
       </div>
       <div class="tip-card">
-        <h3>Ищите ресурсы и сообщества</h3>
-        <p>Многие организации предлагают бесплатные консультации, информационные бюллетени и группы поддержки для семей, столкнувшихся с деменцией.</p>
+        <h3 data-i18n="selfcare.2.title">Ищите ресурсы и сообщества</h3>
+        <p data-i18n="selfcare.2.body">Многие организации предлагают бесплатные консультации, информационные бюллетени и группы поддержки для семей, столкнувшихся с деменцией.</p>
       </div>
       <div class="tip-card">
-        <h3>Помните о своих потребностях</h3>
-        <p>Сон, отдых и личное время — не «эгоизм», а условие того, чтобы вы могли продолжать заботиться о близком без ущерба для себя.</p>
+        <h3 data-i18n="selfcare.3.title">Помните о своих потребностях</h3>
+        <p data-i18n="selfcare.3.body">Сон, отдых и личное время — не «эгоизм», а условие того, чтобы вы могли продолжать заботиться о близком без ущерба для себя.</p>
       </div>
     </div>
   </div>
@@ -477,28 +621,28 @@
 
 <section id="prevention" class="prevention">
   <div class="container">
-    <h2 class="section-title">Профилактика деменции в пожилом возрасте</h2>
-    <p class="section-subtitle">До 45% случаев деменции связаны с факторами, на которые можно повлиять. Эффект даёт сочетание нескольких направлений.</p>
+    <h2 class="section-title" data-i18n="prevention.title">Профилактика деменции в пожилом возрасте</h2>
+    <p class="section-subtitle" data-i18n="prevention.subtitle">До 45% случаев деменции связаны с факторами, на которые можно повлиять. Эффект даёт сочетание нескольких направлений.</p>
     <div class="prev-grid">
       <div class="prev-card">
         <span class="prev-icon">🏃</span>
-        <h3>Физическая активность</h3>
-        <p>Не менее 150 минут умеренной активности в неделю. Аэробные нагрузки, упражнения на силу и равновесие.</p>
+        <h3 data-i18n="prevention.1.title">Физическая активность</h3>
+        <p data-i18n="prevention.1.body">Не менее 150 минут умеренной активности в неделю. Аэробные нагрузки, упражнения на силу и равновесие.</p>
       </div>
       <div class="prev-card">
         <span class="prev-icon">🥗</span>
-        <h3>Питание</h3>
-        <p>Средиземноморская и MIND-диета связаны со снижением риска когнитивного снижения. Важно поддерживать нормальный вес.</p>
+        <h3 data-i18n="prevention.2.title">Питание</h3>
+        <p data-i18n="prevention.2.body">Средиземноморская и MIND-диета связаны со снижением риска когнитивного снижения. Важно поддерживать нормальный вес.</p>
       </div>
       <div class="prev-card">
         <span class="prev-icon">🧩</span>
-        <h3>Тренировка мозга и общение</h3>
-        <p>Головоломки, чтение, изучение нового, участие в группах и клубах. Социальная изоляция — фактор риска.</p>
+        <h3 data-i18n="prevention.3.title">Тренировка мозга и общение</h3>
+        <p data-i18n="prevention.3.body">Головоломки, чтение, изучение нового, участие в группах и клубах. Социальная изоляция — фактор риска.</p>
       </div>
       <div class="prev-card">
         <span class="prev-icon">❤️</span>
-        <h3>Контроль здоровья</h3>
-        <p>Следите за давлением и диабетом, корректируйте нарушения слуха и зрения, откажитесь от курения и ограничьте алкоголь.</p>
+        <h3 data-i18n="prevention.4.title">Контроль здоровья</h3>
+        <p data-i18n="prevention.4.body">Следите за давлением и диабетом, корректируйте нарушения слуха и зрения, откажитесь от курения и ограничьте алкоголь.</p>
       </div>
     </div>
   </div>
@@ -506,38 +650,38 @@
 
 <section id="household">
   <div class="container">
-    <h2 class="section-title">Бытовая профилактика: простые решения на каждый день</h2>
-    <p class="section-subtitle">Немедицинские, бытовые способы поддержать память и ясность ума. Они доступны каждому, не требуют специального оборудования и лекарств — только желание и немного времени.</p>
+    <h2 class="section-title" data-i18n="household.title">Бытовая профилактика: простые решения на каждый день</h2>
+    <p class="section-subtitle" data-i18n="household.subtitle">Немедицинские, бытовые способы поддержать память и ясность ума. Они доступны каждому, не требуют специального оборудования и лекарств — только желание и немного времени.</p>
     <div class="prev-grid">
       <div class="prev-card">
         <span class="prev-icon">🧩</span>
-        <h3>Кроссворды и головоломки</h3>
-        <p>Разгадывайте кроссворды, сканворды, судоку, играйте в шахматы, шашки и карточные игры — это тренирует память, внимание и логику.</p>
+        <h3 data-i18n="household.1.title">Кроссворды и головоломки</h3>
+        <p data-i18n="household.1.body">Разгадывайте кроссворды, сканворды, судоку, играйте в шахматы, шашки и карточные игры — это тренирует память, внимание и логику.</p>
       </div>
       <div class="prev-card">
         <span class="prev-icon">📰</span>
-        <h3>Чтение газет и книг</h3>
-        <p>Читайте газеты, журналы, книги, обсуждайте новости и прочитанное с близкими. Чтение и обсуждение поддерживают мышление и речь.</p>
+        <h3 data-i18n="household.2.title">Чтение газет и книг</h3>
+        <p data-i18n="household.2.body">Читайте газеты, журналы, книги, обсуждайте новости и прочитанное с близкими. Чтение и обсуждение поддерживают мышление и речь.</p>
       </div>
       <div class="prev-card">
         <span class="prev-icon">✍️</span>
-        <h3>Дневник и письма</h3>
-        <p>Ведите дневник, пишите письма, записывайте воспоминания, сочиняйте стихи — это активизирует речь, память и мелкую моторику.</p>
+        <h3 data-i18n="household.3.title">Дневник и письма</h3>
+        <p data-i18n="household.3.body">Ведите дневник, пишите письма, записывайте воспоминания, сочиняйте стихи — это активизирует речь, память и мелкую моторику.</p>
       </div>
       <div class="prev-card">
         <span class="prev-icon">🎓</span>
-        <h3>Учитесь новому</h3>
-        <p>Осваивайте новые навыки: иностранный язык, игру на музыкальном инструменте, компьютер, рукоделие, ремёсла — обучение создаёт новые связи в мозге.</p>
+        <h3 data-i18n="household.4.title">Учитесь новому</h3>
+        <p data-i18n="household.4.body">Осваивайте новые навыки: иностранный язык, игру на музыкальном инструменте, компьютер, рукоделие, ремёсла — обучение создаёт новые связи в мозге.</p>
       </div>
       <div class="prev-card">
         <span class="prev-icon">👥</span>
-        <h3>Общение и компании</h3>
-        <p>Встречайтесь с друзьями и родными, участвуйте в клубах и кружках, пойте в хоре — социальная активность защищает мозг не хуже таблеток.</p>
+        <h3 data-i18n="household.5.title">Общение и компании</h3>
+        <p data-i18n="household.5.body">Встречайтесь с друзьями и родными, участвуйте в клубах и кружках, пойте в хоре — социальная активность защищает мозг не хуже таблеток.</p>
       </div>
       <div class="prev-card">
         <span class="prev-icon">🏡</span>
-        <h3>Бытовые дела</h3>
-        <p>Готовьте, ухаживайте за растениями, ходите в магазин, считайте в уме сдачу, планируйте покупки — привычные дела поддерживают самостоятельность и мышление.</p>
+        <h3 data-i18n="household.6.title">Бытовые дела</h3>
+        <p data-i18n="household.6.body">Готовьте, ухаживайте за растениями, ходите в магазин, считайте в уме сдачу, планируйте покупки — привычные дела поддерживают самостоятельность и мышление.</p>
       </div>
     </div>
   </div>
@@ -545,26 +689,32 @@
 
 <section id="materials" class="materials-section">
   <div class="container">
-    <h2 class="section-title">Памятки для скачивания</h2>
-    <p class="section-subtitle">Распечатайте или сохраните в телефон. Эти материалы помогут вам и вашим близким в трудную минуту.</p>
+    <h2 class="section-title" data-i18n="materials.title">Памятки для скачивания</h2>
+    <p class="section-subtitle" data-i18n="materials.subtitle">Распечатайте или сохраните в телефон. Эти материалы помогут вам и вашим близким в трудную минуту.</p>
+    <div class="print-bar">
+      <button class="btn-print" id="printBtn">
+        <i class="bi bi-printer"></i>
+        <span data-i18n="materials.print">Распечатать памятки</span>
+      </button>
+    </div>
     <div class="prev-grid">
       
       <a href="files/memo_caregiver.pdf" class="download-card" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="download-icon">📄</div>
-          <h3>Памятка для родственников</h3>
-          <p>Главные правила общения, безопасный быт и профилактика выгорания. Формат А5.</p>
+          <h3 data-i18n="materials.1.title">Памятка для родственников</h3>
+          <p data-i18n="materials.1.body">Главные правила общения, безопасный быт и профилактика выгорания. Формат А5.</p>
         </div>
-        <span class="download-btn">Скачать PDF</span>
+        <span class="download-btn" data-i18n="materials.1.btn">Скачать PDF</span>
       </a>
 
       <a href="files/memo_patient.pdf" class="download-card" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="download-icon">📝</div>
-          <h3>Карточка для пожилого</h3>
-          <p>Крупный шрифт, контакты близких и правила на каждый день. Формат А5 (сложить пополам).</p>
+          <h3 data-i18n="materials.2.title">Карточка для пожилого</h3>
+          <p data-i18n="materials.2.body">Крупный шрифт, контакты близких и правила на каждый день. Формат А5 (сложить пополам).</p>
         </div>
-        <span class="download-btn">Скачать PDF</span>
+        <span class="download-btn" data-i18n="materials.2.btn">Скачать PDF</span>
       </a>
 
     </div>
@@ -573,25 +723,25 @@
 
 <section id="memo">
   <div class="container">
-    <h2 class="section-title">Краткая памятка на экране</h2>
-    <p class="section-subtitle">Сохраните или перечитайте — это главное, что важно помнить прямо сейчас</p>
+    <h2 class="section-title" data-i18n="memo.title">Краткая памятка на экране</h2>
+    <p class="section-subtitle" data-i18n="memo.subtitle">Сохраните или перечитайте — это главное, что важно помнить прямо сейчас</p>
     <div class="memo-grid">
       <div class="memo-col">
-        <h3>Родственникам</h3>
+        <h3 data-i18n="memo.col1.title">Родственникам</h3>
         <ul class="checklist">
-          <li>Говорите просто, спокойно и без «проверок памяти».</li>
-          <li>Поддерживайте режим дня и поощряйте самостоятельность.</li>
-          <li>Не оставайтесь один на один с уходом — просите помощи и ищите поддержку.</li>
+          <li data-i18n="memo.col1.1">Говорите просто, спокойно и без «проверок памяти».</li>
+          <li data-i18n="memo.col1.2">Поддерживайте режим дня и поощряйте самостоятельность.</li>
+          <li data-i18n="memo.col1.3">Не оставайтесь один на один с уходом — просите помощи и ищите поддержку.</li>
         </ul>
       </div>
       <div class="memo-col">
-        <h3>Для профилактики</h3>
+        <h3 data-i18n="memo.col2.title">Для профилактики</h3>
         <ul class="checklist">
-          <li>Двигайтесь не менее 150 минут в неделю.</li>
-          <li>Придерживайтесь средиземноморского стиля питания.</li>
-          <li>Тренируйте мозг и сохраняйте социальные связи.</li>
-          <li>Контролируйте давление, диабет, слух и зрение.</li>
-          <li>Откажитесь от курения и ограничьте алкоголь.</li>
+          <li data-i18n="memo.col2.1">Двигайтесь не менее 150 минут в неделю.</li>
+          <li data-i18n="memo.col2.2">Придерживайтесь средиземноморского стиля питания.</li>
+          <li data-i18n="memo.col2.3">Тренируйте мозг и сохраняйте социальные связи.</li>
+          <li data-i18n="memo.col2.4">Контролируйте давление, диабет, слух и зрение.</li>
+          <li data-i18n="memo.col2.5">Откажитесь от курения и ограничьте алкоголь.</li>
         </ul>
       </div>
     </div>
@@ -600,24 +750,24 @@
 
 <section id="survey" style="background: var(--surface);">
   <div class="container">
-    <h2 class="section-title">Проверьте свои знания</h2>
-    <p class="section-subtitle">Выберите тему, которая сейчас для вас наиболее актуальна. В конце теста вы получите персональные рекомендации.</p>
+    <h2 class="section-title" data-i18n="survey.title">Проверьте свои знания</h2>
+    <p class="section-subtitle" data-i18n="survey.subtitle">Выберите тему, которая сейчас для вас наиболее актуальна. В конце теста вы получите персональные рекомендации.</p>
     
     <div class="prev-grid" style="margin-top: 30px;">
       <a href="quiz1.html" class="survey-card-link">
-        <h3>Мифы и симптомы</h3>
-        <p>Узнайте, отличаете ли вы проявления болезни от «капризов» и нормального старения.</p>
-        <span class="link-text">Пройти тест →</span>
+        <h3 data-i18n="survey.1.title">Мифы и симптомы</h3>
+        <p data-i18n="survey.1.body">Узнайте, отличаете ли вы проявления болезни от «капризов» и нормального старения.</p>
+        <span class="link-text" data-i18n="survey.1.link">Пройти тест →</span>
       </a>
       <a href="quiz2.html" class="survey-card-link">
-        <h3>Правила общения</h3>
-        <p>Проверьте, насколько легко вам находить общий язык с близким.</p>
-        <span class="link-text">Пройти тест →</span>
+        <h3 data-i18n="survey.2.title">Правила общения</h3>
+        <p data-i18n="survey.2.body">Проверьте, насколько легко вам находить общий язык с близким.</p>
+        <span class="link-text" data-i18n="survey.2.link">Пройти тест →</span>
       </a>
       <a href="quiz3.html" class="survey-card-link">
-        <h3>Уход и безопасность</h3>
-        <p>Проверьте, всё ли вы делаете для безопасности близкого и защиты от выгорания.</p>
-        <span class="link-text">Пройти тест →</span>
+        <h3 data-i18n="survey.3.title">Уход и безопасность</h3>
+        <p data-i18n="survey.3.body">Проверьте, всё ли вы делаете для безопасности близкого и защиты от выгорания.</p>
+        <span class="link-text" data-i18n="survey.3.link">Пройти тест →</span>
       </a>
     </div>
   </div>
@@ -625,21 +775,21 @@
 
 <footer>
   <div class="container">
-    <p>Информационный проект «Память рядом»</p>
-    <p>Разработано при поддержке <a href="https://slonimsmc.by/" target="_blank" rel="noopener noreferrer">УО «Слонимский государственный медицинский колледж»</a></p>
+    <p data-i18n="footer.line1">Информационный проект «Память рядом»</p>
+    <p><span data-i18n="footer.line2a">Разработано при поддержке</span> <a href="https://slonimsmc.by/" target="_blank" rel="noopener noreferrer" data-i18n="footer.college">УО «Слонимский государственный медицинский колледж»</a></p>
     
     <div class="footer-links">
-      <a href="sources.html">Библиотека и источники</a>
-      <a href="https://www.who.int/ru/news-room/fact-sheets/detail/dementia" target="_blank" rel="noopener noreferrer">ВОЗ о деменции</a>
+      <a href="sources.html" data-i18n="footer.sources">Библиотека и источники</a>
+      <a href="https://www.who.int/ru/news-room/fact-sheets/detail/dementia" target="_blank" rel="noopener noreferrer" data-i18n="footer.who">ВОЗ о деменции</a>
     </div>
     
-    <p style="margin-top: 20px; opacity: 0.7; font-size: 0.85rem;">Материал носит информационный характер и не заменяет консультацию врача.</p>
+    <p style="margin-top: 20px; opacity: 0.7; font-size: 0.85rem;" data-i18n="footer.disclaimer">Материал носит информационный характер и не заменяет консультацию врача.</p>
   </div>
 </footer>
 
 <button class="chat-fab" id="chatToggle" aria-label="Открыть линию доверия" aria-expanded="false" aria-controls="chatPanel">
   <i class="bi bi-chat-dots"></i>
-  <span>Линия доверия</span>
+  <span data-i18n="chat.fab">Линия доверия</span>
 </button>
 
 <div class="chat-panel" id="chatPanel" role="dialog" aria-labelledby="chatTitle" aria-hidden="true">
@@ -647,8 +797,8 @@
     <div class="chat-head-info">
       <div class="chat-avatar"><i class="bi bi-heart-pulse"></i></div>
       <div>
-        <strong id="chatTitle">Линия доверия</strong>
-        <small>Проект «Память рядом»</small>
+        <strong id="chatTitle" data-i18n="chat.title">Линия доверия</strong>
+        <small data-i18n="chat.subtitle">Проект «Память рядом»</small>
       </div>
     </div>
     <button class="chat-close" id="chatClose" aria-label="Закрыть чат">
@@ -657,33 +807,31 @@
   </div>
   <div class="chat-body">
     <div class="chat-msg">
-      <p>
-        Здравствуйте! Мы — авторы проекта <strong>«Память рядом»</strong>.
-        Если остались вопросы о деменции или о нашем исследовании — напишите нам на почту.
-      </p>
+      <p data-i18n="chat.msg">Здравствуйте! Мы — авторы проекта <strong>«Память рядом»</strong>. Если остались вопросы о деменции или о нашем исследовании — напишите нам на почту.</p>
     </div>
     <div class="chat-actions">
       <a class="chat-action" href="mailto:pamiatradom@gmail.com">
         <i class="bi bi-envelope"></i>
-        <span>Написать на почту</span>
+        <span data-i18n="chat.action1">Написать на почту</span>
       </a>
       <a class="chat-action" href="#materials" data-chat-close>
         <i class="bi bi-file-earmark-pdf"></i>
-        <span>Скачать памятки</span>
+        <span data-i18n="chat.action2">Скачать памятки</span>
       </a>
       <a class="chat-action" href="#survey" data-chat-close>
         <i class="bi bi-clipboard-check"></i>
-        <span>Пройти тесты</span>
+        <span data-i18n="chat.action3">Пройти тесты</span>
       </a>
     </div>
     <div class="chat-disclaimer">
       <i class="bi bi-shield-check"></i>
-      <span>Чат не заменяет консультацию врача. При тревожных симптомах — вызывайте скорую.</span>
+      <span data-i18n="chat.disclaimer">Чат не заменяет консультацию врача. При тревожных симптомах — вызывайте скорую.</span>
     </div>
   </div>
 </div>
 
 <script>
+  /* ================== ПЛАВНАЯ ПРОКРУТКА ================== */
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener('click', e => {
       const id = link.getAttribute('href');
@@ -696,6 +844,7 @@
     });
   });
 
+  /* ================== ЛИНИЯ ДОВЕРИЯ ================== */
   const chatBtn = document.getElementById('chatToggle');
   const chatPanel = document.getElementById('chatPanel');
   const chatClose = document.getElementById('chatClose');
@@ -718,6 +867,278 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && chatPanel.classList.contains('open')) setChat(false);
   });
+
+  /* ================== КРУПНЫЙ ШРИФТ ================== */
+  const fontToggle = document.getElementById('fontToggle');
+
+  function applyFont(large) {
+    document.documentElement.classList.toggle('font-large', large);
+    localStorage.setItem('fontLarge', large ? '1' : '0');
+    fontToggle.textContent = large ? 'A' : 'A+';
+    fontToggle.setAttribute('aria-pressed', String(large));
+  }
+
+  applyFont(localStorage.getItem('fontLarge') === '1');
+
+  fontToggle.addEventListener('click', () => {
+    applyFont(!document.documentElement.classList.contains('font-large'));
+  });
+
+  /* ================== СТАТИСТИКА (АНИМАЦИЯ) ================== */
+  const counters = document.querySelectorAll('[data-count]');
+
+  function animateCount(el) {
+    const target = parseInt(el.dataset.count, 10);
+    if (isNaN(target)) return;
+    const duration = 1600;
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3); /* ease-out cubic */
+      el.textContent = Math.floor(eased * target);
+      if (progress < 1) requestAnimationFrame(tick);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  if ('IntersectionObserver' in window) {
+    const statsObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => statsObserver.observe(c));
+  } else {
+    counters.forEach(c => { c.textContent = c.dataset.count; });
+  }
+
+  /* ================== СОВЕТ ДНЯ ================== */
+  const TIPS = [
+    { ru: "Говорите с близким короткими предложениями — одна мысль за раз.", be: "Гаварыце з блізкім кароткімі сказамі — адна думка за раз." },
+    { ru: "Уберите фоновый шум (ТВ, радио), прежде чем начать разговор.", be: "Прыбярыце фонавы шум (ТБ, радыё), перш чым пачаць размову." },
+    { ru: "Задавайте вопросы «да / нет» вместо открытых.", be: "Задавайце пытанні «так / не» замест адкрытых." },
+    { ru: "Поддерживайте режим дня: еда, сон и гигиена в одно и то же время.", be: "Падтрымлівайце рэжым дня: ежа, сон і гігіена ў адзін і той жа час." },
+    { ru: "Не спорьте и не «проверяйте память» — это усиливает тревогу.", be: "Не спрачайцеся і не «правярайце памяць» — гэта ўзмацняе трывогу." },
+    { ru: "Выделите 15 минут в день только для себя.", be: "Выдзеліце 15 хвілін у дзень толькі для сябе." },
+    { ru: "Разгадайте кроссворд вместе — это тренирует память.", be: "Разгадвайце крыжаванку разам — гэта трэніруе памяць." },
+    { ru: "Попросите помощи у родственников: уход — не задача одного человека.", be: "Папрасіце дапамогі ў сваякоў: сыход — не задача аднаго чалавека." },
+    { ru: "Записывайте важные дела в календарь на видном месте.", be: "Запісвайце важныя справы ў каляндар на відным месцы." },
+    { ru: "Говорите о прошлом: детство, молодость, семейные истории.", be: "Гаварыце пра мінулае: дзяцінства, маладосць, сямейныя гісторыі." }
+  ];
+
+  let currentLang = localStorage.getItem('lang') || 'ru';
+
+  function updateTip() {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    const dayOfYear = Math.floor((now - start) / 86400000);
+    const tip = TIPS[dayOfYear % TIPS.length];
+    const el = document.getElementById('tipDayText');
+    if (el && tip) {
+      el.textContent = tip[currentLang] || tip.ru;
+    }
+  }
+
+  /* ================== ПЕЧАТЬ ================== */
+  const printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', () => window.print());
+  }
+
+  /* ================== ПЕРЕВОД (RU / BE) ================== */
+  const I18N = {
+    /* NAV */
+    "nav.logo": { ru: "Память рядом", be: "Памяць побач" },
+    "nav.about": { ru: "О деменции", be: "Пра дэменцыю" },
+    "nav.communication": { ru: "Общение", be: "Зносіны" },
+    "nav.daily": { ru: "Уход", be: "Догляд" },
+    "nav.selfcare": { ru: "О себе", be: "Пра сябе" },
+    "nav.prevention": { ru: "Профилактика", be: "Прафілактыка" },
+    "nav.household": { ru: "Бытовая профилактика", be: "Бытавая прафілактыка" },
+    "nav.materials": { ru: "Памятки", be: "Памяткі" },
+    "nav.survey": { ru: "Тесты", be: "Тэсты" },
+
+    /* HERO */
+    "hero.title": { ru: "Деменция — это не просто «плохая память»", be: "Дэменцыя — гэта не проста «дрэнная памяць»" },
+    "hero.subtitle": { ru: "Информация и поддержка для тех, кто заботится о близком человеке. Простые правила общения, организация дня и забота о себе — в одном месте.", be: "Інфармацыя і падтрымка для тых, хто клапоціцца пра блізкага чалавека. Простыя правілы зносін, арганізацыя дня і клопат пра сябе — у адным месцы." },
+    "hero.cta": { ru: "Пройти тесты", be: "Прайсці тэсты" },
+
+    /* TIP OF DAY */
+    "tips.label": { ru: "Совет дня", be: "Парада дня" },
+
+    /* STATS */
+    "stats.title": { ru: "Деменция в цифрах", be: "Дэменцыя ў лічбах" },
+    "stats.subtitle": { ru: "Масштаб проблемы, которую важно понимать", be: "Маштаб праблемы, якую важна разумець" },
+    "stats.1.label": { ru: "человек в мире живут с деменцией", be: "чалавек у свеце жывуць з дэменцыяй" },
+    "stats.2.label": { ru: "новых случаев диагностируется каждый год", be: "новых выпадкаў дыягнастуецца штогод" },
+    "stats.3.label": { ru: "случаев связаны с факторами, на которые можно повлиять", be: "выпадкаў звязаны з фактарамі, на якія можна паўплываць" },
+    "stats.4.label": { ru: "случаев — болезнь Альцгеймера", be: "выпадкаў — хвароба Альцгеймера" },
+
+    /* ABOUT */
+    "about.title": { ru: "Вы не одни: понимание деменции", be: "Вы не адны: разуменне дэменцыі" },
+    "about.subtitle": { ru: "Что происходит с близким человеком и почему это важно понимать", be: "Што адбываецца з блізкім чалавекам і чаму гэта важна разумець" },
+    "about.def1.term": { ru: "Деменция", be: "Дэменцыя" },
+    "about.def1.body": { ru: " — это синдром, вызванный заболеваниями головного мозга, при котором нарушаются не только память, но и мышление, способность выполнять повседневные действия и поддерживать социальные связи.", be: " — гэта сіндром, выкліканы захворваннямі галаўнога мозга, пры якім парушаюцца не толькі памяць, але і мысленне, здольнасць выконваць штодзённыя дзеянні і падтрымліваць сацыяльныя сувязі." },
+    "about.def2.term": { ru: "Болезнь Альцгеймера", be: "Хвароба Альцгеймера" },
+    "about.def2.body": { ru: " — наиболее распространённая форма деменции: на неё приходится около 60–70% случаев. По данным ВОЗ, в мире насчитывается более 57 миллионов человек с деменцией, и ежегодно диагностируется почти 10 миллионов новых случаев.", be: " — найбольш распаўсюджаная форма дэменцыі: на яе прыпадае каля 60–70% выпадкаў. Па даных СААЗ, у свеце налічваецца больш за 57 мільёнаў чалавек з дэменцыяй, і штогод дыягнастуецца амаль 10 мільёнаў новых выпадкаў." },
+    "about.p": { ru: "Если ваш близкий столкнулся с этим заболеванием, важно понимать: изменения в поведении и общении — не капризы и не «вредность», а проявления болезни. Это понимание — первый шаг к тому, чтобы выстроить жизнь семьи с заботой и уважением к человеку, сохраняя при этом собственные силы.", be: "Калі ваш блізкі сутыкнуўся з гэтым захворваннем, важна разумець: змены ў паводзінах і зносінах — не капрызы і не «шкоднасць», а праявы хваробы. Гэта разуменне — першы крок да таго, каб пабудаваць жыццё сям'і з клопатам і павагай да чалавека, захоўваючы пры гэтым уласныя сілы." },
+    "about.highlight.term": { ru: "Важно:", be: "Важна:" },
+    "about.highlight.body": { ru: " невролог и психиатр — обязательные специалисты для своевременной диагностики и подбора терапии. Официальный диагноз также открывает доступ к льготам, техническим средствам реабилитации и помощи от государства.", be: " неўролаг і псіхіятр — абавязковыя спецыялісты для своечасовай дыягностыкі і падбору тэрапіі. Афіцыйны дыягназ таксама адкрывае доступ да льгот, тэхнічных сродкаў рэабілітацыі і дапамогі ад дзяржавы." },
+
+    /* COMMUNICATION */
+    "communication.title": { ru: "Как общаться, чтобы вас поняли", be: "Як весці зносіны, каб вас зразумелі" },
+    "communication.subtitle": { ru: "Нарушения речи и понимания — одни из самых трудных моментов для семьи. Вот проверенные приёмы, которые облегчают разговор.", be: "Парушэнні мовы і разумення — адны з самых цяжкіх момантаў для сям'і. Вось правераныя прыёмы, якія палягчаюць размову." },
+    "communication.1.title": { ru: "Говорите спокойно и просто", be: "Гаварыце спакойна і проста" },
+    "communication.1.body": { ru: "Используйте короткие предложения и одну мысль за раз. Дайте собеседнику время понять и ответить.", be: "Выкарыстоўвайце кароткія сказы і адну думку за раз. Дайце суразмоўцу час зразумець і адказаць." },
+    "communication.2.title": { ru: "Уберите отвлекающие факторы", be: "Прыбярыце адцягвальныя фактары" },
+    "communication.2.body": { ru: "Выключите телевизор или радио, прежде чем начать разговор, и установите зрительный контакт.", be: "Выключыце тэлевізар ці радыё, перш чым пачаць размову, і ўстанавіце зрокавы кантакт." },
+    "communication.3.title": { ru: "Задавайте простые вопросы", be: "Задавайце простыя пытанні" },
+    "communication.3.body": { ru: "Лучше всего подходят вопросы «да / нет» или выбор из двух вариантов: «Вы хотите белую или синюю рубашку?».", be: "Найлепш падыходзяць пытанні «так / не» ці выбар з двух варыянтаў: «Вы хочаце белую ці сінюю кашулю?»." },
+    "communication.4.title": { ru: "Не спорьте и не «проверяйте память»", be: "Не спрачайцеся і не «правярайце памяць»" },
+    "communication.4.body": { ru: "Вопросы вроде «Ты помнишь, кто я?» или «Ты снова забыл?» ставят человека в неловкое положение и усиливают тревогу.", be: "Пытанні накшталт «Ты помніш, хто я?» ці «Ты зноў забыўся?» ставяць чалавека ў няёмкае становішча і ўзмацняюць трывогу." },
+    "communication.5.title": { ru: "Опирайтесь на прошлое", be: "Апірайцеся на мінулае" },
+    "communication.5.body": { ru: "Долговременная память часто сохраняется лучше кратковременной. Говорите о детстве, молодости, семейных историях.", be: "Доўгатэрміновая памяць часта захоўваецца лепш за кароткатэрміновую. Гаварыце пра дзяцінства, маладосць, сямейныя гісторыі." },
+
+    /* DAILY */
+    "daily.title": { ru: "Как сделать день предсказуемым и безопасным", be: "Як зрабіць дзень прадказальным і бяспечным" },
+    "daily.subtitle": { ru: "Для человека с деменцией рутина — источник спокойствия. Несколько практических шагов для близких.", be: "Для чалавека з дэменцыяй руціна — крыніца спакою. Некалькі практычных крокаў для блізкіх." },
+    "daily.1.term": { ru: "Поддерживайте постоянный распорядок.", be: "Падтрымлівайце пастаянны распарадак." },
+    "daily.1.body": { ru: " Старайтесь, чтобы гигиенические процедуры, приёмы пищи и сон происходили в одно и то же время.", be: " Старайцеся, каб гігіенічныя працэдуры, прыёмы ежы і сон адбываліся ў адзін і той жа час." },
+    "daily.2.term": { ru: "Используйте напоминания и списки дел.", be: "Выкарыстоўвайце напаміны і спісы спраў." },
+    "daily.2.body": { ru: " Записывайте встречи, приём лекарств и важные события в блокнот или календарь на видном месте.", be: " Запісвайце сустрэчы, прыём лекаў і важныя падзеі ў нататнік ці каляндар на відным месцы." },
+    "daily.3.term": { ru: "Поощряйте самостоятельность.", be: "Заахвочвайце самастойнасць." },
+    "daily.3.body": { ru: " Даже если человек одевается медленно, позвольте ему делать то, что он ещё может сам. Предлагайте помощь мягко.", be: " Нават калі чалавек апранаецца павольна, дазвольце яму рабіць тое, што ён яшчэ можа сам. Прапануйце дапамогу мякка." },
+    "daily.4.term": { ru: "Адаптируйте среду.", be: "Адаптуйце асяроддзе." },
+    "daily.4.body": { ru: " Нескользящий коврик в ванной, устойчивый стул для душа, удобная одежда без мелких пуговиц — это снижает риск падений.", be: " Неслізкі дыванок у ваннай, устойлівы стул для душа, зручная вопратка без дробных гузікаў — гэта зніжае рызыку падзенняў." },
+    "daily.5.term": { ru: "Обеспечьте безопасность, но не изолируйте.", be: "Забяспечце бяспеку, але не ізалюйце." },
+    "daily.5.body": { ru: " Убирайте очевидные риски, но сохраняйте как можно больше пространства для независимости.", be: " Прыбірайце відавочныя рызыкі, але захоўвайце як мага больш прасторы для незалежнасці." },
+
+    /* SELFCARE */
+    "selfcare.title": { ru: "Забота о себе — не роскошь, а необходимость", be: "Клопат пра сябе — не раскоша, а неабходнасць" },
+    "selfcare.subtitle": { ru: "Уход за близким с деменцией — тяжёлый и долгий путь. Выгорание ухаживающего — реальный риск.", be: "Догляд за блізкім з дэменцыяй — цяжкі і доўгі шлях. Выгаранне таго, хто даглядае, — рэальная рызыка." },
+    "selfcare.1.title": { ru: "Просите о помощи", be: "Прасіце пра дапамогу" },
+    "selfcare.1.body": { ru: "Привлекайте других родственников и друзей, распределяйте задачи. Обращайтесь за консультацией к социальным работникам, психологам, врачам.", be: "Прыцягвайце іншых сваякоў і сяброў, размяркоўвайце задачы. Звяртайцеся за кансультацыяй да сацыяльных работнікаў, псіхолагаў, урачоў." },
+    "selfcare.2.title": { ru: "Ищите ресурсы и сообщества", be: "Шукайце рэсурсы і супольнасці" },
+    "selfcare.2.body": { ru: "Многие организации предлагают бесплатные консультации, информационные бюллетени и группы поддержки для семей, столкнувшихся с деменцией.", be: "Многія арганізацыі прапануюць бясплатныя кансультацыі, інфармацыйныя бюлетэні і групы падтрымкі для сем'яў, якія сутыкнуліся з дэменцыяй." },
+    "selfcare.3.title": { ru: "Помните о своих потребностях", be: "Памятайце пра свае патрэбы" },
+    "selfcare.3.body": { ru: "Сон, отдых и личное время — не «эгоизм», а условие того, чтобы вы могли продолжать заботиться о близком без ущерба для себя.", be: "Сон, адпачынак і асабісты час — не «эгаізм», а ўмова таго, каб вы маглі працягваць клапаціцца пра блізкага без шкоды для сябе." },
+
+    /* PREVENTION */
+    "prevention.title": { ru: "Профилактика деменции в пожилом возрасте", be: "Прафілактыка дэменцыі ў сталым узросце" },
+    "prevention.subtitle": { ru: "До 45% случаев деменции связаны с факторами, на которые можно повлиять. Эффект даёт сочетание нескольких направлений.", be: "Да 45% выпадкаў дэменцыі звязаны з фактарамі, на якія можна паўплываць. Эфект дае спалучэнне некалькіх напрамкаў." },
+    "prevention.1.title": { ru: "Физическая активность", be: "Фізічная актыўнасць" },
+    "prevention.1.body": { ru: "Не менее 150 минут умеренной активности в неделю. Аэробные нагрузки, упражнения на силу и равновесие.", be: "Не менш за 150 хвілін умеранай актыўнасці ў тыдзень. Аэробныя нагрузкі, практыкаванні на сілу і раўнавагу." },
+    "prevention.2.title": { ru: "Питание", be: "Харчаванне" },
+    "prevention.2.body": { ru: "Средиземноморская и MIND-диета связаны со снижением риска когнитивного снижения. Важно поддерживать нормальный вес.", be: "Міжземнаморская і MIND-дыета звязаны са зніжэннем рызыкі кагнітыўнага зніжэння. Важна падтрымліваць нармальную вагу." },
+    "prevention.3.title": { ru: "Тренировка мозга и общение", be: "Трэніроўка мозга і зносіны" },
+    "prevention.3.body": { ru: "Головоломки, чтение, изучение нового, участие в группах и клубах. Социальная изоляция — фактор риска.", be: "Галаваломкі, чытанне, вывучэнне новага, удзел у групах і клубах. Сацыяльная ізаляцыя — фактар рызыкі." },
+    "prevention.4.title": { ru: "Контроль здоровья", be: "Кантроль здароўя" },
+    "prevention.4.body": { ru: "Следите за давлением и диабетом, корректируйте нарушения слуха и зрения, откажитесь от курения и ограничьте алкоголь.", be: "Сачыце за ціскам і дыябетам, карэктуйце парушэнні слыху і зроку, адмоўцеся ад курэння і абмяжуйце алкаголь." },
+
+    /* HOUSEHOLD */
+    "household.title": { ru: "Бытовая профилактика: простые решения на каждый день", be: "Бытавая прафілактыка: простыя рашэнні на кожны дзень" },
+    "household.subtitle": { ru: "Немедицинские, бытовые способы поддержать память и ясность ума. Они доступны каждому, не требуют специального оборудования и лекарств — только желание и немного времени.", be: "Немедыцынскія, бытавыя спосабы падтрымаць памяць і яснасць розуму. Яны даступныя кожнаму, не патрабуюць спецыяльнага абсталявання і лекаў — толькі жаданне і трохі часу." },
+    "household.1.title": { ru: "Кроссворды и головоломки", be: "Крыжаванкі і галаваломкі" },
+    "household.1.body": { ru: "Разгадывайте кроссворды, сканворды, судоку, играйте в шахматы, шашки и карточные игры — это тренирует память, внимание и логику.", be: "Разгадвайце крыжаванкі, сканворды, судоку, гуляйце ў шахматы, шашкі і картачныя гульні — гэта трэніруе памяць, увагу і логіку." },
+    "household.2.title": { ru: "Чтение газет и книг", be: "Чытанне газет і кніг" },
+    "household.2.body": { ru: "Читайте газеты, журналы, книги, обсуждайте новости и прочитанное с близкими. Чтение и обсуждение поддерживают мышление и речь.", be: "Чытайце газеты, часопісы, кнігі, абмяркоўвайце навіны і прачытанае з блізкімі. Чытанне і абмеркаванне падтрымліваюць мысленне і мову." },
+    "household.3.title": { ru: "Дневник и письма", be: "Дзённік і лісты" },
+    "household.3.body": { ru: "Ведите дневник, пишите письма, записывайте воспоминания, сочиняйте стихи — это активизирует речь, память и мелкую моторику.", be: "Вядзіце дзённік, пішыце лісты, запісвайце ўспаміны, сачыняйце вершы — гэта актывізуе мову, памяць і дробную маторыку." },
+    "household.4.title": { ru: "Учитесь новому", be: "Вучыцеся новаму" },
+    "household.4.body": { ru: "Осваивайте новые навыки: иностранный язык, игру на музыкальном инструменте, компьютер, рукоделие, ремёсла — обучение создаёт новые связи в мозге.", be: "Асвойвайце новыя навыкі: замежная мова, гульня на музычным інструменце, камп'ютар, рукадзелле, рамёствы — навучанне стварае новыя сувязі ў мозгу." },
+    "household.5.title": { ru: "Общение и компании", be: "Зносіны і кампаніі" },
+    "household.5.body": { ru: "Встречайтесь с друзьями и родными, участвуйте в клубах и кружках, пойте в хоре — социальная активность защищает мозг не хуже таблеток.", be: "Сустракайцеся з сябрамі і роднымі, удзельнічайце ў клубах і гуртках, спявайце ў хоры — сацыяльная актыўнасць абараняе мозг не горш за таблеткі." },
+    "household.6.title": { ru: "Бытовые дела", be: "Бытавыя справы" },
+    "household.6.body": { ru: "Готовьте, ухаживайте за растениями, ходите в магазин, считайте в уме сдачу, планируйте покупки — привычные дела поддерживают самостоятельность и мышление.", be: "Гатуйце, даглядайце расліны, хадзіце ў краму, лічыце ў думках здачу, плануйце пакупкі — прывычныя справы падтрымліваюць самастойнасць і мысленне." },
+
+    /* MATERIALS */
+    "materials.title": { ru: "Памятки для скачивания", be: "Памяткі для спампоўвання" },
+    "materials.subtitle": { ru: "Распечатайте или сохраните в телефон. Эти материалы помогут вам и вашим близким в трудную минуту.", be: "Раздрукуйце або захавайце ў тэлефон. Гэтыя матэрыялы дапамогуць вам і вашым блізкім у цяжкую хвіліну." },
+    "materials.print": { ru: "Распечатать памятки", be: "Раздрукаваць памяткі" },
+    "materials.1.title": { ru: "Памятка для родственников", be: "Памятка для сваякоў" },
+    "materials.1.body": { ru: "Главные правила общения, безопасный быт и профилактика выгорания. Формат А5.", be: "Галоўныя правілы зносін, бяспечны быт і прафілактыка выгарання. Фармат А5." },
+    "materials.1.btn": { ru: "Скачать PDF", be: "Спампаваць PDF" },
+    "materials.2.title": { ru: "Карточка для пожилого", be: "Картка для пажылога" },
+    "materials.2.body": { ru: "Крупный шрифт, контакты близких и правила на каждый день. Формат А5 (сложить пополам).", be: "Буйны шрыфт, кантакты блізкіх і правілы на кожны дзень. Фармат А5 (скласці напалову)." },
+    "materials.2.btn": { ru: "Скачать PDF", be: "Спампаваць PDF" },
+
+    /* MEMO */
+    "memo.title": { ru: "Краткая памятка на экране", be: "Кароткая памятка на экране" },
+    "memo.subtitle": { ru: "Сохраните или перечитайте — это главное, что важно помнить прямо сейчас", be: "Захавайце або перачытайце — гэта галоўнае, што важна помніць прама зараз" },
+    "memo.col1.title": { ru: "Родственникам", be: "Сваякам" },
+    "memo.col1.1": { ru: "Говорите просто, спокойно и без «проверок памяти».", be: "Гаварыце проста, спакойна і без «праверак памяці»." },
+    "memo.col1.2": { ru: "Поддерживайте режим дня и поощряйте самостоятельность.", be: "Падтрымлівайце рэжым дня і заахвочвайце самастойнасць." },
+    "memo.col1.3": { ru: "Не оставайтесь один на один с уходом — просите помощи и ищите поддержку.", be: "Не заставайцеся адзін на адзін з доглядам — прасіце дапамогі і шукайце падтрымку." },
+    "memo.col2.title": { ru: "Для профилактики", be: "Для прафілактыкі" },
+    "memo.col2.1": { ru: "Двигайтесь не менее 150 минут в неделю.", be: "Рухайцеся не менш за 150 хвілін у тыдзень." },
+    "memo.col2.2": { ru: "Придерживайтесь средиземноморского стиля питания.", be: "Прытрымлівайцеся міжземнаморскага стылю харчавання." },
+    "memo.col2.3": { ru: "Тренируйте мозг и сохраняйте социальные связи.", be: "Трэніруйце мозг і захоўвайце сацыяльныя сувязі." },
+    "memo.col2.4": { ru: "Контролируйте давление, диабет, слух и зрение.", be: "Кантралюйце ціск, дыябет, слых і зрок." },
+    "memo.col2.5": { ru: "Откажитесь от курения и ограничьте алкоголь.", be: "Адмоўцеся ад курэння і абмяжуйце алкаголь." },
+
+    /* SURVEY */
+    "survey.title": { ru: "Проверьте свои знания", be: "Праверце свае веды" },
+    "survey.subtitle": { ru: "Выберите тему, которая сейчас для вас наиболее актуальна. В конце теста вы получите персональные рекомендации.", be: "Выберыце тэму, якая зараз для вас найбольш актуальная. У канцы тэста вы атрымаеце персанальныя рэкамендацыі." },
+    "survey.1.title": { ru: "Мифы и симптомы", be: "Міфы і сімптомы" },
+    "survey.1.body": { ru: "Узнайте, отличаете ли вы проявления болезни от «капризов» и нормального старения.", be: "Даведайцеся, ці адрозніваеце вы праявы хваробы ад «капрызаў» і нармальнага старэння." },
+    "survey.1.link": { ru: "Пройти тест →", be: "Прайсці тэст →" },
+    "survey.2.title": { ru: "Правила общения", be: "Правілы зносін" },
+    "survey.2.body": { ru: "Проверьте, насколько легко вам находить общий язык с близким.", be: "Праверце, наколькі лёгка вам знаходзіць агульную мову з блізкім." },
+    "survey.2.link": { ru: "Пройти тест →", be: "Прайсці тэст →" },
+    "survey.3.title": { ru: "Уход и безопасность", be: "Догляд і бяспека" },
+    "survey.3.body": { ru: "Проверьте, всё ли вы делаете для безопасности близкого и защиты от выгорания.", be: "Праверце, ці ўсё вы робіце для бяспекі блізкага і абароны ад выгарання." },
+    "survey.3.link": { ru: "Пройти тест →", be: "Прайсці тэст →" },
+
+    /* FOOTER */
+    "footer.line1": { ru: "Информационный проект «Память рядом»", be: "Інфармацыйны праект «Памяць побач»" },
+    "footer.line2a": { ru: "Разработано при поддержке", be: "Распрацавана пры падтрымцы" },
+    "footer.college": { ru: "УО «Слонимский государственный медицинский колледж»", be: "УА «Слонімскі дзяржаўны медыцынскі каледж»" },
+    "footer.sources": { ru: "Библиотека и источники", be: "Бібліятэка і крыніцы" },
+    "footer.who": { ru: "ВОЗ о деменции", be: "СААЗ пра дэменцыю" },
+    "footer.disclaimer": { ru: "Материал носит информационный характер и не заменяет консультацию врача.", be: "Матэрыял носіць інфармацыйны характар і не замяняе кансультацыю ўрача." },
+
+    /* CHAT */
+    "chat.fab": { ru: "Линия доверия", be: "Лінія даверу" },
+    "chat.title": { ru: "Линия доверия", be: "Лінія даверу" },
+    "chat.subtitle": { ru: "Проект «Память рядом»", be: "Праект «Памяць побач»" },
+    "chat.msg": { ru: "Здравствуйте! Мы — авторы проекта <strong>«Память рядом»</strong>. Если остались вопросы о деменции или о нашем исследовании — напишите нам на почту.", be: "Вітаем! Мы — аўтары праекта <strong>«Памяць побач»</strong>. Калі засталіся пытанні пра дэменцыю ці пра наша даследаванне — напішыце нам на пошту." },
+    "chat.action1": { ru: "Написать на почту", be: "Напісаць на пошту" },
+    "chat.action2": { ru: "Скачать памятки", be: "Спампаваць памяткі" },
+    "chat.action3": { ru: "Пройти тесты", be: "Прайсці тэсты" },
+    "chat.disclaimer": { ru: "Чат не заменяет консультацию врача. При тревожных симптомах — вызывайте скорую.", be: "Чат не замяняе кансультацыю ўрача. Пры трывожных сімптомах — выклікайце хуткую." }
+  };
+
+  const langToggle = document.getElementById('langToggle');
+  const docTitle = document.title;
+
+  function applyLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (I18N[key] && I18N[key][lang]) {
+        el.innerHTML = I18N[key][lang];
+      }
+    });
+    document.documentElement.lang = lang;
+    document.title = lang === 'be'
+      ? 'Дэменцыя: разуменне і клопат | Памяць побач'
+      : 'Деменция: понимание и забота | Память рядом';
+    langToggle.textContent = lang === 'ru' ? 'BY' : 'RU';
+    localStorage.setItem('lang', lang);
+    updateTip();
+  }
+
+  applyLang(currentLang);
+
+  langToggle.addEventListener('click', () => {
+    applyLang(currentLang === 'ru' ? 'be' : 'ru');
+  });
+
+  updateTip();
 </script>
 </body>
 </html>
