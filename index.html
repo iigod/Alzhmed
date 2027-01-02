@@ -282,6 +282,121 @@
   .btn-print:active { transform: translateY(0); }
   .btn-print i { font-size: 1.1rem; }
 
+  /* ---------- MEMORY GAME ---------- */
+  .game-wrap { max-width: 480px; margin: 0 auto; }
+  .game-stats {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
+    font-size: 0.95rem; color: var(--text-muted);
+  }
+  .game-stats strong { color: var(--primary-dark); }
+  .game-reset {
+    background: var(--primary); color: #fff;
+    border: none; padding: 8px 18px; border-radius: 30px;
+    font-family: inherit; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: background 0.15s, transform 0.15s;
+  }
+  .game-reset:hover { background: var(--primary-dark); transform: translateY(-1px); }
+  .game-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  }
+  .game-card {
+    aspect-ratio: 1; perspective: 800px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .game-card-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  .game-card.flipped .game-card-inner,
+  .game-card.matched .game-card-inner { transform: rotateY(180deg); }
+  .game-card-front, .game-card-back {
+    position: absolute; inset: 0;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 14px;
+    display: grid; place-items: center;
+    font-size: 2rem;
+  }
+  .game-card-front {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff; font-weight: 700; font-size: 1.4rem;
+    box-shadow: 0 4px 12px rgba(74, 124, 89, 0.25);
+  }
+  .game-card-back {
+    background: var(--primary-light); border: 2px solid var(--primary);
+    transform: rotateY(180deg);
+  }
+  .game-card.matched .game-card-back {
+    background: var(--accent-light); border-color: var(--accent);
+    animation: matchPop 0.4s ease;
+  }
+  @keyframes matchPop {
+    0% { transform: rotateY(180deg) scale(1); }
+    50% { transform: rotateY(180deg) scale(1.08); }
+    100% { transform: rotateY(180deg) scale(1); }
+  }
+
+  /* ---------- PLAN (ЧЕК-ЛИСТ) ---------- */
+  .plan-card {
+    max-width: 720px; margin: 0 auto;
+    background: var(--bg); border-radius: var(--radius);
+    padding: 28px; border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .plan-list { list-style: none; }
+  .plan-list li { margin-bottom: 6px; }
+  .plan-list label {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; border-radius: 10px;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .plan-list label:hover { background: var(--primary-light); }
+  .plan-list input[type="checkbox"] {
+    width: 22px; height: 22px; accent-color: var(--primary);
+    cursor: pointer; flex-shrink: 0;
+  }
+  .plan-list input:checked + span { color: var(--text-muted); text-decoration: line-through; }
+  .plan-progress {
+    margin-top: 20px; display: flex; align-items: center; gap: 14px;
+  }
+  .plan-progress-bar {
+    flex: 1; height: 10px; background: var(--border);
+    border-radius: 5px; overflow: hidden;
+  }
+  .plan-progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent));
+    width: 0%; transition: width 0.4s ease; border-radius: 5px;
+  }
+  #planCount {
+    font-weight: 700; color: var(--primary-dark);
+    font-size: 0.92rem; white-space: nowrap;
+  }
+  .plan-reset {
+    margin-top: 18px; background: transparent;
+    border: 1px solid var(--border); color: var(--text-muted);
+    padding: 8px 18px; border-radius: 30px;
+    cursor: pointer; font-family: inherit; font-size: 0.9rem;
+    transition: all 0.15s;
+  }
+  .plan-reset:hover { border-color: var(--primary); color: var(--primary-dark); }
+
+  /* ---------- SHARE ---------- */
+  .share-row {
+    display: flex; justify-content: center; align-items: center;
+    gap: 10px; margin-top: 18px; flex-wrap: wrap;
+  }
+  .share-row > span { color: #C9D2CC; font-size: 0.9rem; }
+  .share-btn {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(255,255,255,0.1); color: #E8DCC8;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: none; cursor: pointer; font-size: 1.05rem;
+    transition: background 0.15s, color 0.15s, transform 0.15s;
+    text-decoration: none;
+  }
+  .share-btn:hover { background: var(--accent); color: #2B3A32; transform: translateY(-2px); }
+
   /* Footer */
   footer { background: #2B3A32; color: #C9D2CC; text-align: center; padding: 40px 20px; font-size: 0.92rem; }
   footer a { color: var(--accent-light); text-decoration: underline; text-underline-offset: 3px; }
@@ -482,10 +597,10 @@
     transform: translateX(-50%) translateY(0);
   }
 
-  /* ---------- PRINT (обычное Ctrl+P — чистая версия страницы) ---------- */
+  /* ---------- PRINT ---------- */
   @media print {
     header, footer, .chat-fab, .chat-panel, .nav-actions, .scroll-progress, .toast,
-    #tip-of-day, #survey, .print-bar, .hero .btn { display: none !important; }
+    #tip-of-day, #survey, .print-bar, .hero .btn, #game, #plan { display: none !important; }
     body { background: #fff !important; color: #000 !important; font-size: 11pt !important; }
     section { padding: 15px 0 !important; page-break-inside: avoid; }
     .card, .tip-card, .prev-card, .memo-col, .download-card, .stat-item {
@@ -528,6 +643,8 @@
     .definition-box { padding: 16px; }
     .section-subtitle { margin-bottom: 30px; }
     .stat-value { font-size: 2rem; }
+    .game-grid { gap: 8px; }
+    .game-card-front, .game-card-back { font-size: 1.6rem; border-radius: 10px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -535,6 +652,9 @@
     .reveal { opacity: 1 !important; }
     .revealing { animation: none !important; }
     .hero h1, .hero p, .hero .btn { opacity: 1 !important; }
+    .game-card-inner { transition: none !important; }
+    .chat-fab:not([aria-expanded="true"]) { animation: none !important; }
+    .logo-mark { animation: none !important; }
   }
 </style>
 </head>
@@ -554,6 +674,7 @@
         <a href="#selfcare" data-i18n="nav.selfcare">О себе</a>
         <a href="#prevention" data-i18n="nav.prevention">Профилактика</a>
         <a href="#household" data-i18n="nav.household">Бытовая профилактика</a>
+        <a href="#game" data-i18n="nav.game">Игра</a>
         <a href="#materials" data-i18n="nav.materials">Памятки</a>
         <a href="#survey" data-i18n="nav.survey">Тесты</a>
       </div>
@@ -765,12 +886,42 @@
   </div>
 </section>
 
+<section id="game" style="background: var(--surface);">
+  <div class="container">
+    <h2 class="section-title" data-i18n="game.title">Тренировка памяти</h2>
+    <p class="section-subtitle" data-i18n="game.subtitle">Мини-игра: найдите пары карточек. Отличное упражнение для поддержания памяти — попробуйте сами и предложите близкому.</p>
+    <div class="game-wrap">
+      <div class="game-stats">
+        <span><span data-i18n="game.moves">Ходы:</span> <strong id="gameMoves">0</strong></span>
+        <span><span data-i18n="game.best">Лучший результат:</span> <strong id="gameBest">—</strong></span>
+        <button class="game-reset" id="gameReset" type="button" data-i18n="game.reset">Заново</button>
+      </div>
+      <div class="game-grid" id="gameGrid" aria-label="Игровое поле"></div>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="container">
+    <h2 class="section-title" data-i18n="plan.title">Мой план заботы</h2>
+    <p class="section-subtitle" data-i18n="plan.subtitle">Отмечайте, что уже сделали сегодня — план сохраняется в браузере.</p>
+    <div class="plan-card">
+      <ul class="plan-list" id="planList"></ul>
+      <div class="plan-progress">
+        <div class="plan-progress-bar"><div class="plan-progress-fill" id="planFill"></div></div>
+        <span id="planCount">0 / 8</span>
+      </div>
+      <button class="plan-reset" id="planReset" type="button" data-i18n="plan.reset">Сбросить</button>
+    </div>
+  </div>
+</section>
+
 <section id="materials" class="materials-section">
   <div class="container">
     <h2 class="section-title" data-i18n="materials.title">Памятки для скачивания</h2>
     <p class="section-subtitle" data-i18n="materials.subtitle">Распечатайте или сохраните в телефон. Эти материалы помогут вам и вашим близким в трудную минуту.</p>
     <div class="print-bar">
-      <button class="btn-print" id="printBtn">
+      <button class="btn-print" id="printBtn" type="button">
         <i class="bi bi-printer"></i>
         <span data-i18n="materials.print">Распечатать памятки</span>
       </button>
@@ -856,6 +1007,13 @@
     <p data-i18n="footer.line1">Информационный проект «Память рядом»</p>
     <p><span data-i18n="footer.line2a">Разработано при поддержке</span> <a href="https://slonimsmc.by/" target="_blank" rel="noopener noreferrer" data-i18n="footer.college">УО «Слонимский государственный медицинский колледж»</a></p>
     
+    <div class="share-row">
+      <span data-i18n="share.label">Поделиться:</span>
+      <a class="share-btn" id="shareTg" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><i class="bi bi-telegram"></i></a>
+      <a class="share-btn" id="shareViber" aria-label="Viber" title="Viber"><i class="bi bi-phone"></i></a>
+      <button class="share-btn" id="shareCopy" type="button" aria-label="Копировать ссылку" title="Копировать ссылку"><i class="bi bi-link-45deg"></i></button>
+    </div>
+
     <div class="footer-links">
       <a href="sources.html" data-i18n="footer.sources">Библиотека и источники</a>
       <a href="https://www.who.int/ru/news-room/fact-sheets/detail/dementia" target="_blank" rel="noopener noreferrer" data-i18n="footer.who">ВОЗ о деменции</a>
@@ -945,7 +1103,7 @@
 
   /* ================== REVEAL ON SCROLL ================== */
   const revealTargets = document.querySelectorAll(
-    '.card, .tip-card, .prev-card, .memo-col, .stat-item, .survey-card-link, .download-card, .tip-day-card'
+    '.card, .tip-card, .prev-card, .memo-col, .stat-item, .survey-card-link, .download-card, .tip-day-card, .plan-card'
   );
   revealTargets.forEach(el => el.classList.add('reveal'));
 
@@ -1108,6 +1266,164 @@
     }
   }
 
+  /* ================== ИГРА «НАЙДИ ПАРУ» ================== */
+  const GAME_EMOJIS = ['🧩', '📰', '✍️', '🎓'];
+  let gameFirst = null, gameSecond = null, gameLock = false;
+  let gameMoves = 0, gameMatched = 0;
+
+  function initGame() {
+    const grid = document.getElementById('gameGrid');
+    if (!grid) return;
+    const deck = [...GAME_EMOJIS, ...GAME_EMOJIS].sort(() => Math.random() - 0.5);
+    grid.innerHTML = '';
+    gameFirst = null; gameSecond = null; gameLock = false;
+    gameMoves = 0; gameMatched = 0;
+    const movesEl = document.getElementById('gameMoves');
+    if (movesEl) movesEl.textContent = '0';
+
+    deck.forEach(emoji => {
+      const card = document.createElement('div');
+      card.className = 'game-card';
+      card.dataset.value = emoji;
+      card.innerHTML = '<div class="game-card-inner"><div class="game-card-front">?</div><div class="game-card-back">' + emoji + '</div></div>';
+      card.addEventListener('click', () => flipCard(card));
+      grid.appendChild(card);
+    });
+    updateBest();
+  }
+
+  function flipCard(card) {
+    if (gameLock || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+    card.classList.add('flipped');
+
+    if (!gameFirst) {
+      gameFirst = card;
+    } else {
+      gameSecond = card;
+      gameMoves++;
+      const movesEl = document.getElementById('gameMoves');
+      if (movesEl) movesEl.textContent = gameMoves;
+
+      if (gameFirst.dataset.value === gameSecond.dataset.value) {
+        gameFirst.classList.add('matched');
+        gameSecond.classList.add('matched');
+        gameMatched++;
+        gameFirst = null;
+        gameSecond = null;
+        if (gameMatched === GAME_EMOJIS.length) finishGame();
+      } else {
+        gameLock = true;
+        setTimeout(() => {
+          gameFirst.classList.remove('flipped');
+          gameSecond.classList.remove('flipped');
+          gameFirst = null;
+          gameSecond = null;
+          gameLock = false;
+        }, 900);
+      }
+    }
+  }
+
+  function finishGame() {
+    const best = parseInt(localStorage.getItem('gameBest') || '0', 10);
+    const isNewBest = !best || gameMoves < best;
+    if (isNewBest) {
+      localStorage.setItem('gameBest', String(gameMoves));
+      updateBest();
+    }
+    const msg = currentLang === 'be'
+      ? (isNewBest ? '🎉 Новы лепшы вынік: ' : '🎉 Выдатна! Спатрэбілася хадоў: ') + gameMoves
+      : (isNewBest ? '🎉 Новый лучший результат: ' : '🎉 Отлично! Понадобилось ходов: ') + gameMoves;
+    showToast(msg, 3500);
+  }
+
+  function updateBest() {
+    const best = localStorage.getItem('gameBest');
+    const el = document.getElementById('gameBest');
+    if (el) el.textContent = best || '—';
+  }
+
+  const gameResetBtn = document.getElementById('gameReset');
+  if (gameResetBtn) gameResetBtn.addEventListener('click', initGame);
+
+  /* ================== ЧЕК-ЛИСТ «МОЙ ПЛАН ЗАБОТЫ» ================== */
+  const PLAN_COUNT = 8;
+
+  function buildPlan() {
+    const list = document.getElementById('planList');
+    if (!list) return;
+    list.innerHTML = '';
+    for (let i = 1; i <= PLAN_COUNT; i++) {
+      const li = document.createElement('li');
+      li.innerHTML = '<label><input type="checkbox" data-plan-index="' + i + '"><span data-i18n="plan.' + i + '"></span></label>';
+      list.appendChild(li);
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem('carePlan') || '[]');
+      saved.forEach(idx => {
+        const cb = list.querySelector('[data-plan-index="' + idx + '"]');
+        if (cb) cb.checked = true;
+      });
+    } catch (e) {}
+    list.addEventListener('change', savePlan);
+    updatePlanProgress();
+  }
+
+  function savePlan() {
+    const list = document.getElementById('planList');
+    if (!list) return;
+    const checked = [];
+    list.querySelectorAll('input:checked').forEach(cb => {
+      checked.push(parseInt(cb.dataset.planIndex, 10));
+    });
+    localStorage.setItem('carePlan', JSON.stringify(checked));
+    updatePlanProgress();
+  }
+
+  function updatePlanProgress() {
+    const list = document.getElementById('planList');
+    if (!list) return;
+    const checked = list.querySelectorAll('input:checked').length;
+    const fill = document.getElementById('planFill');
+    const count = document.getElementById('planCount');
+    if (fill) fill.style.width = (checked / PLAN_COUNT * 100) + '%';
+    if (count) count.textContent = checked + ' / ' + PLAN_COUNT;
+  }
+
+  const planResetBtn = document.getElementById('planReset');
+  if (planResetBtn) {
+    planResetBtn.addEventListener('click', () => {
+      localStorage.removeItem('carePlan');
+      const list = document.getElementById('planList');
+      if (list) {
+        list.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+      }
+      updatePlanProgress();
+    });
+  }
+
+  /* ================== ПОДЕЛИТЬСЯ ================== */
+  (function setupShare() {
+    const tg = document.getElementById('shareTg');
+    const viber = document.getElementById('shareViber');
+    const copy = document.getElementById('shareCopy');
+    if (!tg || !viber || !copy) return;
+
+    const url = encodeURIComponent(window.location.href);
+    const title = encodeURIComponent(document.title);
+    tg.href = 'https://t.me/share/url?url=' + url + '&text=' + title;
+    viber.href = 'viber://forward?text=' + title + '%20' + url;
+
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast(currentLang === 'be' ? 'Спасылка скапіявана' : 'Ссылка скопирована', 2500);
+      } catch (e) {
+        showToast(currentLang === 'be' ? 'Не ўдалося скапіяваць' : 'Не удалось скопировать', 3000);
+      }
+    });
+  })();
+
   /* ================== ПЕРЕВОД (RU / BE) ================== */
   const I18N = {
     "nav.logo": { ru: "Память рядом", be: "Памяць побач" },
@@ -1117,6 +1433,7 @@
     "nav.selfcare": { ru: "О себе", be: "Пра сябе" },
     "nav.prevention": { ru: "Профилактика", be: "Прафілактыка" },
     "nav.household": { ru: "Бытовая профилактика", be: "Бытавая прафілактыка" },
+    "nav.game": { ru: "Игра", be: "Гульня" },
     "nav.materials": { ru: "Памятки", be: "Памяткі" },
     "nav.survey": { ru: "Тесты", be: "Тэсты" },
 
@@ -1204,6 +1521,26 @@
     "household.6.title": { ru: "Бытовые дела", be: "Бытавыя справы" },
     "household.6.body": { ru: "Готовьте, ухаживайте за растениями, ходите в магазин, считайте в уме сдачу, планируйте покупки — привычные дела поддерживают самостоятельность и мышление.", be: "Гатуйце, даглядайце расліны, хадзіце ў краму, лічыце ў думках здачу, плануйце пакупкі — прывычныя справы падтрымліваюць самастойнасць і мысленне." },
 
+    "game.title": { ru: "Тренировка памяти", be: "Трэніроўка памяці" },
+    "game.subtitle": { ru: "Мини-игра: найдите пары карточек. Отличное упражнение для поддержания памяти — попробуйте сами и предложите близкому.", be: "Міні-гульня: знайдзіце пары картак. Выдатнае практыкаванне для падтрымання памяці — паспрабуйце самі і прапануйце блізкаму." },
+    "game.moves": { ru: "Ходы:", be: "Хады:" },
+    "game.best": { ru: "Лучший результат:", be: "Лепшы вынік:" },
+    "game.reset": { ru: "Заново", be: "Занава" },
+
+    "plan.title": { ru: "Мой план заботы", be: "Мой план клопату" },
+    "plan.subtitle": { ru: "Отмечайте, что уже сделали сегодня — план сохраняется в браузере.", be: "Адзначайце, што ўжо зрабілі сёння — план захоўваецца ў браўзеры." },
+    "plan.reset": { ru: "Сбросить", be: "Скінуць" },
+    "plan.1": { ru: "Проверил(а), что близкий принял лекарства", be: "Праверыў(ла), што блізкі прыняў лекі" },
+    "plan.2": { ru: "Поговорил(а) спокойно и без «проверок памяти»", be: "Пагаварыў(ла) спакойна і без «праверак памяці»" },
+    "plan.3": { ru: "Поддержал(а) режим дня: еда, сон, гигиена вовремя", be: "Падтрымаў(ла) рэжым дня: ежа, сон, гігіена своечасова" },
+    "plan.4": { ru: "Уделил(а) 15 минут только себе", be: "Выдзеліў(ла) 15 хвілін толькі сабе" },
+    "plan.5": { ru: "Убрал(а) риски падений в доме", be: "Прыбраў(ла) рызыкі падзенняў у доме" },
+    "plan.6": { ru: "Поощрил(а) самостоятельность близкого", be: "Заахвоціў(ла) самастойнасць блізкага" },
+    "plan.7": { ru: "Записал(а) важные дела в календарь", be: "Запісаў(ла) важныя справы ў каляндар" },
+    "plan.8": { ru: "Попросил(а) помощи у родственников или специалистов", be: "Папрасіў(ла) дапамогі ў сваякоў або спецыялістаў" },
+
+    "share.label": { ru: "Поделиться:", be: "Падзяліцца:" },
+
     "materials.title": { ru: "Памятки для скачивания", be: "Памяткі для спампоўвання" },
     "materials.subtitle": { ru: "Распечатайте или сохраните в телефон. Эти материалы помогут вам и вашим близким в трудную минуту.", be: "Раздрукуйце або захавайце ў тэлефон. Гэтыя матэрыялы дапамогуць вам і вашым блізкім у цяжкую хвіліну." },
     "materials.print": { ru: "Распечатать памятки", be: "Раздрукаваць памяткі" },
@@ -1274,6 +1611,10 @@
     localStorage.setItem('lang', lang);
     updateTip();
   }
+
+  /* Инициализация игр и плана ДО применения языка */
+  initGame();
+  buildPlan();
 
   applyLang(currentLang);
 
